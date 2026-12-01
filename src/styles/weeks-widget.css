@@ -47,11 +47,17 @@
 .weeks-widget-container .days-left {
   font-size: 14px;
   font-weight: lighter;
+  line-height: 1.25;
   color: var(--weeks-summary-text);
 }
 
-.text-accent {
-  line-height: 1.25;
+.weeks-widget-container .weeks-summary__weeks,
+.weeks-widget-container .weeks-summary__days {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.weeks-widget-container .weeks-summary__weeks {
   font-weight: 400;
   color: var(--weeks-summary-accent-text);
   text-shadow: 0 0px 1px var(--weeks-summary-accent-shadow-color);

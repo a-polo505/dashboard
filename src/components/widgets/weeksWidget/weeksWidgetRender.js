@@ -1,11 +1,11 @@
 import {
   getCurrentDate,
   getWeeksInYear,
-  getRemainingWeeksOfYear,
   getWeekNumber,
   diffDays,
 } from "../../../utils/dateUtils.js";
 import { TooltipManager } from "../../ui/tooltip/TooltipManager.js";
+import { formatWeeksRemaining } from "./formatWeeksRemaining.js";
 
 class WeeksWidgetRenderer {
   constructor() {
@@ -33,14 +33,7 @@ class WeeksWidgetRenderer {
     const nextYear = new Date(currentDate);
     nextYear.setFullYear(currentYear + 1, 0, 1);
     const daysLeft = diffDays(nextYear, currentDate);
-    const remainingWeeks = getRemainingWeeksOfYear(weeksInYear, currentWeek);
-
-    this.displayDaysLeft(
-      weeksContentContainer,
-      daysLeft,
-      remainingWeeks,
-      currentYear,
-    );
+    this.displayDaysLeft(weeksContentContainer, daysLeft, currentYear);
 
     return weeksContentContainer;
   }
@@ -70,18 +63,21 @@ class WeeksWidgetRenderer {
     return gridContainer;
   }
 
-  displayDaysLeft(container, daysLeft, remainingWeeks, currentYear) {
+  displayDaysLeft(container, daysLeft, currentYear) {
     const daysLeftContainer = document.createElement("div");
     daysLeftContainer.classList.add("days-left");
 
-    const weekPlural = remainingWeeks === 1 ? "" : "s";
     const dayPlural = daysLeft === 1 ? "" : "s";
 
-    const daysLeftText = document.createElement("p");
-    daysLeftText.classList.add("m-0");
-    daysLeftText.innerHTML = `<span class="text-accent">${daysLeft} day${dayPlural}, ${remainingWeeks} week${weekPlural}</span> left until ${currentYear + 1}`;
+    const weeksLeftText = document.createElement("p");
+    weeksLeftText.classList.add("weeks-summary__weeks");
+    weeksLeftText.textContent = formatWeeksRemaining(daysLeft);
 
-    daysLeftContainer.appendChild(daysLeftText);
+    const daysLeftText = document.createElement("p");
+    daysLeftText.classList.add("weeks-summary__days");
+    daysLeftText.textContent = `${daysLeft} day${dayPlural} until ${currentYear + 1}`;
+
+    daysLeftContainer.append(weeksLeftText, daysLeftText);
     container.appendChild(daysLeftContainer);
   }
 }

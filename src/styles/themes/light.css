@@ -1,10 +1,10 @@
 :root {
   /* Page */
-  --page-background: #f6f7fb;
+  --page-background: #f2f2fd;
   --page-background-start: #ffffff;
   /* Only the dark theme's three-stop gradient uses the middle color. */
   --page-background-middle: var(--page-background-end);
-  --page-background-end: #c1c3ff;
+  --page-background-end: #e4e5fa;
   --text-primary: rgb(156, 163, 175);
   --text-secondary: rgb(107 114 128);
   --project-title-text: #45059d;
@@ -33,7 +33,7 @@
   /* Grid editor */
   --grid-editor-button-text: var(--tooltip-text);
   --grid-editor-focus-ring: var(--project-title-text);
-  --grid-editor-menu-background: var(--page-background);
+  --grid-editor-menu-background: #f6f7fb;
   --grid-editor-menu-text: var(--project-title-text);
   --grid-editor-menu-border: var(--cta-button-border);
   --grid-editor-menu-shadow: var(--tooltip-shadow-color);

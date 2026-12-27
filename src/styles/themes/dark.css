@@ -182,7 +182,7 @@
   --bookmarks-tile-hover-shadow-color: #5068ff33;
   --bookmarks-title-text: #114db3;
   --bookmarks-icon: #114db3;
-  --bookmarks-count-text: rgba(91, 128, 194, 0.8);
+  --bookmarks-count-text: rgba(91, 128, 194, 1);
   --bookmarks-link-text: #114db3;
 
   /* Bookmark tiles */
@@ -201,12 +201,12 @@
   --bookmarks-medium-background: #000000;
 
   /* Air widget */
-  --air-background-start: #165fa0;
-  --air-background-end: #3895dc;
-  --air-border-start: rgba(32, 101, 162, 0.75);
-  --air-border-end: #7ebceb;
-  --air-hours-shadow-color: #2a699e;
-  --air-recommendation-text: #9ce2ff;
+  --air-title: #ffffff;
+  --air-note: #f0f5ff;
+  --air-border: #ffffff24;
+  --air-sky-shade: #051837;
+  --air-ridge-shade: #091627;
+  --air-bottom-shade: #030d21;
 
   /* Day progress widget */
   --time-background-start: #363a7e;
@@ -221,31 +221,26 @@
   --time-progress-gradient-end: #a87ff2;
 
   /* Countdown widget */
-  --countdown-background-start: #102651;
-  --countdown-background-end: #0f1f48;
-  --countdown-icon: #74b1ff;
-  --countdown-label-text: #74b1ff;
-  --countdown-button-background-start: #2788ff;
-  --countdown-button-background-end: #1672f9;
-  --countdown-button-border: rgba(255, 255, 255, 8%);
-  --countdown-button-hover-background-start: #3c93fd;
-  --countdown-button-hover-shadow-color: rgba(0, 0, 0, 0.3);
+  --countdown-background-start: #204780;
+  --countdown-background-end: #0b1c42;
+  --countdown-icon: #9fcaff;
+  --countdown-label-text: #85bbff;
+  --countdown-button-background: #ffffff1c;
+  --countdown-button-border: #ffffff15;
+  --countdown-button-text: #d6eaff;
+  --countdown-date-text: #c4dcff;
+  --countdown-edit-icon: #93b7e5;
 
   /* Quote widget */
-  --quote-header-background-start: #ffd952;
-  --quote-header-background-end: #ffc801;
-  --quote-header-divider: #dfdfdf;
-  --quote-paper-background: #ffffff;
-  --quote-paper-line: #efefef;
-  --quote-paper-background-end: #fffdf1;
-  --quote-pattern-background: #ffc801ff;
-  --quote-pattern-stroke: #ffce21;
-  --quote-symbol-text: #2e2e2e;
-  --quote-text: #2e2e2e;
-  --quote-accent-text: #d03860;
-  --quote-navigation-background: #f0a800;
-  --quote-navigation-hover-background: #E87E00;
-  --quote-navigation-icon: #ffffff;
+  --quote-paper-background-start: #35252e;
+  --quote-paper-background-end: #211820;
+  --quote-text-weight: 400;
+  --quote-symbol-text: #b86d83;
+  --quote-text: #f6e9ed;
+  --quote-accent-text: #ff8faa;
+  --quote-navigation-background: #50313f;
+  --quote-navigation-hover-background: #ffbed01a;
+  --quote-navigation-icon: #ffbed0;
 
   /* Music widget */
   --music-background-start: #872116;

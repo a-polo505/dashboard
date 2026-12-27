@@ -23,7 +23,7 @@ const bookmarks = [
     href: "https://github.com/",
     className: "bg-github",
     svgIcon: GITHUB_ICON,
-    text: "Github",
+    text: "GitHub",
   },
   {
     href: "https://openai.com",

@@ -141,7 +141,7 @@ class BookmarksWidgetRenderer {
 
   updateTotalSaved(totalSavedElement, linksBox) {
     const linkBoxes = linksBox.querySelectorAll(".bookmarks-link-box");
-    totalSavedElement.textContent = `Total bookmarks: ${linkBoxes.length}`;
+    totalSavedElement.textContent = `${linkBoxes.length} bookmarks`;
   }
 }
 

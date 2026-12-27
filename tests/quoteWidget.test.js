@@ -68,18 +68,15 @@ describe("quote navigation", () => {
     }
   });
 
-  test("keeps the symbol, pattern, text slot, buttons and focus when switching", () => {
+  test("keeps the symbol, text slot, buttons and focus when switching", () => {
     const symbol = container.querySelector(".quote-widget-container--symbol");
-    const pattern = container.querySelector(".quote-widget-container--pattern");
+    expect(symbol).not.toBeNull();
     const text = container.querySelector(".quote-widget-container--text");
     next.focus();
     for (let index = 0; index < quotes.length * 3 + 1; index++) next.click();
     expect(lines()[0]).toBe("Think less &");
     expect(container.querySelector(".quote-widget-container--symbol")).toBe(
       symbol,
-    );
-    expect(container.querySelector(".quote-widget-container--pattern")).toBe(
-      pattern,
     );
     expect(container.querySelector(".quote-widget-container--text")).toBe(text);
     expect(container.querySelector('[aria-label="Next quote"]')).toBe(next);

@@ -7,12 +7,11 @@ export function getEndCoordinates(elapsedPercentage) {
   return [endX, endY];
 }
 
-export function getArc(elapsedPercentage) {
+export function getArc(elapsedPercentage, startPercentage = 0) {
   const radius = 40;
-  const startX = 50 + Math.sin(0) * radius;
-  const startY = 50 - Math.cos(0) * radius;
+  const [startX, startY] = getEndCoordinates(startPercentage);
   const [endX, endY] = getEndCoordinates(elapsedPercentage);
-  const largeArcFlag = elapsedPercentage > 50 ? 1 : 0;
+  const largeArcFlag = elapsedPercentage - startPercentage > 50 ? 1 : 0;
   return `M${startX},${startY} A${radius},${radius} 0 ${largeArcFlag},1 ${endX},${endY}`;
 }
 

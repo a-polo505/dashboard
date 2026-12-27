@@ -1,58 +1,22 @@
 .quote-widget-container:after {
   background: linear-gradient(
     180deg,
-    var(--quote-header-background-start) 0%,
-    var(--quote-header-background-end) 24%,
-    var(--quote-header-divider) 24%,
-    var(--quote-paper-background) 25%,
-    var(--quote-paper-background) 64%,
-    var(--quote-paper-line) 64%,
-    var(--quote-paper-background) 65%,
-    var(--quote-paper-background) 76%,
-    var(--quote-paper-line) 76%,
-    var(--quote-paper-background) 77%,
-    var(--quote-paper-background) 88%,
-    var(--quote-paper-line) 88%,
-    var(--quote-paper-background) 89%,
+    var(--quote-paper-background-start),
     var(--quote-paper-background-end)
   );
 }
 
-.quote-widget-container::before {
-  content: "";
-  background-color: var(--quote-pattern-background);
-}
-
-.quote-widget-container::before,
-.quote-widget-container .quote-widget-container--pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 40px;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: 26px 26px 0 0;
-}
-
-.quote-widget-container .quote-widget-container--pattern {
-  --quote-pattern-mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"%3E%3Cpath d="M0,10 L10,0 M-5,5 L5,15 M5,-5 L15,5" stroke="white" stroke-width="1" /%3E%3C/svg%3E');
-  background-color: var(--quote-pattern-stroke);
-  -webkit-mask-image: var(--quote-pattern-mask);
-  mask-image: var(--quote-pattern-mask);
-  -webkit-mask-size: 10px 10px;
-  mask-size: 10px 10px;
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  mask-mode: alpha;
-}
-
 .quote-widget-container--symbol {
-  font-size: 40px;
-  font-family: "Catamaran", sans-serif;
-  font-optical-sizing: auto;
-  line-height: 30px;
+  position: absolute;
+  top: 12%;
+  left: 11.2%;
+  width: 20%;
   color: var(--quote-symbol-text);
+}
+
+.quote-widget-container--symbol svg {
+  display: block;
+  width: 100%;
 }
 
 .quote-widget-container--text-accent {
@@ -60,13 +24,11 @@
 }
 
 .quote-widget-container--text {
-  /* Reserve three lines; lh retains the current font's natural line height. */
-  height: 3.6em;
-  height: 3lh;
-  flex-shrink: 0;
-  font-size: 18px;
-  font-family: "Rubik", sans-serif;
-  font-optical-sizing: auto;
+  position: absolute;
+  top: 41%;
+  left: 11.2%;
+  font: var(--quote-text-weight) 18px/1.245 "Rubik", sans-serif;
+  letter-spacing: -0.02em;
   color: var(--quote-text);
 }
 
@@ -76,12 +38,9 @@
 
 .quote-widget-container--navigation {
   position: absolute;
-  top: 13px;
-  right: 16px;
-  z-index: 2;
+  top: 11%;
+  right: 10%;
   display: flex;
-  width: 32px;
-  height: 16px;
   border-radius: 999px;
   background: var(--quote-navigation-background);
 }
@@ -90,8 +49,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   padding: 0;
   border: none;
@@ -102,8 +61,8 @@
 }
 
 .quote-widget-container--navigation-button svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   pointer-events: none;
 }
@@ -125,9 +84,7 @@
 
 @media screen and (max-width: 480px) {
   .quote-widget-container--navigation {
-    top: 12px;
-    width: 72px;
-    height: 36px;
+    top: 5%;
   }
   .quote-widget-container--navigation-button {
     width: 36px;
@@ -137,39 +94,7 @@
     width: 18px;
     height: 18px;
   }
-  .quote-widget-container {
-    padding: 24px;
-  }
   .quote-widget-container--text {
     font-size: 24px;
-  }
-  .quote-widget-container--symbol {
-    font-size: 48px;
-    line-height: 40px;
-  }
-  .quote-widget-container:after {
-    background: linear-gradient(
-      180deg,
-      var(--quote-header-background-start) 0%,
-      var(--quote-header-background-end) 24%,
-      var(--quote-header-divider) 24%,
-      var(--quote-paper-background) 25%,
-      var(--quote-paper-background) 66%,
-      var(--quote-paper-line) 66%,
-      var(--quote-paper-background) 67%,
-      var(--quote-paper-background) 78%,
-      var(--quote-paper-line) 78%,
-      var(--quote-paper-background) 79%,
-      var(--quote-paper-background) 90%,
-      var(--quote-paper-line) 90%,
-      var(--quote-paper-background) 91%,
-      var(--quote-paper-background-end)
-    );
-  }
-
-  .quote-widget-container::before,
-  .quote-widget-container .quote-widget-container--pattern {
-    height: 56px;
-    border-radius: 32px 32px 0 0;
   }
 }

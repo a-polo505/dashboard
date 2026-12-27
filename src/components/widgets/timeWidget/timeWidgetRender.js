@@ -69,22 +69,35 @@ class TimeWidgetRenderer {
       viewBox: "0 0 100 100",
     });
     svg.appendChild(this.createGradient());
-    const track = this.createPath(
-      "#progress-path",
-      "currentColor",
-      getArcBackground(),
-      elapsedPercentage,
+    const track = SVGElementFactory.createPath({
+      class: "time-progress-track",
+      fill: "none",
+      "stroke-width": 12,
+      stroke: "currentColor",
+      d: getArcBackground(),
+    });
+    const progress = SVGElementFactory.createSVGElement("g", {
+      fill: "none",
+      "stroke-width": 12,
+    });
+    progress.appendChild(
+      SVGElementFactory.createPath({
+        stroke: "var(--time-progress-gradient-start)",
+        d: getArc(Math.min(elapsedPercentage, 50)),
+      }),
     );
-    track.classList.add("time-progress-track");
-    svg.appendChild(track);
-    svg.appendChild(
-      this.createPath(
-        "#progress-path-filled",
-        "url(#gradient)",
-        getArc(elapsedPercentage),
-        elapsedPercentage,
-      ),
-    );
+    if (elapsedPercentage > 50) {
+      progress.appendChild(
+        SVGElementFactory.createPath({
+          stroke: "url(#time-progress-gradient)",
+          d: getArc(elapsedPercentage, 50),
+        }),
+      );
+    }
+    const tooltip = `Remaining time until end of day: ${(100 - elapsedPercentage).toFixed(2)}%`;
+    this.tooltipManager.handleInteraction(track, tooltip);
+    this.tooltipManager.handleInteraction(progress, tooltip);
+    svg.append(track, progress);
     svg.appendChild(
       SVGElementFactory.createCircle({
         class: "time-progress-marker",
@@ -120,29 +133,14 @@ class TimeWidgetRenderer {
     return svg;
   }
 
-  createPath(id, strokeColor, pathData, elapsedPercentage) {
-    const path = SVGElementFactory.createPath({
-      id,
-      fill: "none",
-      "stroke-width": 12,
-      stroke: strokeColor,
-      d: pathData,
-    });
-    const remainingPercentage = 100 - elapsedPercentage;
-    this.tooltipManager.handleInteraction(
-      path,
-      `Remaining time until end of day: ${remainingPercentage.toFixed(2)}%`,
-    );
-    return path;
-  }
-
   createGradient() {
     const gradient = SVGElementFactory.createSVGElement("linearGradient", {
-      id: "gradient",
-      x1: "0%",
-      y1: "0%",
-      x2: "0%",
-      y2: "100%",
+      id: "time-progress-gradient",
+      gradientUnits: "userSpaceOnUse",
+      x1: 50,
+      y1: 90,
+      x2: 50,
+      y2: 10,
     });
     gradient.appendChild(
       SVGElementFactory.createSVGElement("stop", {

@@ -7,7 +7,7 @@ jest.mock("flatpickr", () => jest.fn());
 
 describe("date countdown recovery", () => {
   let renderer;
-  const prompt = "Choose your special day to count down! 🥳";
+  const prompt = "What’s your special day?";
 
   function mountWidget() {
     document.body.appendChild(renderer.render());
@@ -16,6 +16,9 @@ describe("date countdown recovery", () => {
   function expectInitialDisplay() {
     expect(document.getElementById("selected-date").textContent).toBe(prompt);
     expect(document.getElementById("selected-text").textContent).toBe("");
+    const button = document.querySelector(".button-select-day");
+    expect(button.textContent.trim()).toBe("Choose Date");
+    expect(button.hasAttribute("aria-label")).toBe(false);
     expect(document.body.textContent).not.toContain("NaN");
   }
 
@@ -150,7 +153,7 @@ describe("date countdown recovery", () => {
 
     expect(document.getElementById("selected-date").textContent).toBe("1");
     expect(document.getElementById("selected-text").textContent).toBe(
-      "Days Left",
+      "Day Left",
     );
     const date = openPicker().defaultDate;
     expect(date.getFullYear()).toBe(2026);
@@ -324,8 +327,22 @@ describe("date countdown recovery", () => {
       expect(document.getElementById("selected-date").textContent).toBe("2");
       expect(localStorage.getItem("selectedDate")).toBe("2026-10-12");
       expect(picker.isOpen).toBe(false);
+      expect(button.textContent.trim()).toBe("Oct 12, 2026");
+      expect(button.getAttribute("aria-label")).toBe(
+        "Change Date, Oct 12, 2026",
+      );
+      button
+        .querySelector("svg")
+        .dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+      expect(button._flatpickr.isOpen).toBe(true);
+      button._flatpickr.calendarContainer
+        .querySelector('.flatpickr-day[aria-label="October 15, 2026"]')
+        .click();
+      expect(button.textContent.trim()).toBe("Oct 15, 2026");
+      expect(document.getElementById("selected-date").textContent).toBe("5");
+      expect(localStorage.getItem("selectedDate")).toBe("2026-10-15");
     } finally {
-      picker.destroy();
+      button._flatpickr.destroy();
     }
   });
 

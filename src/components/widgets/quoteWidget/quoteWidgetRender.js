@@ -6,29 +6,11 @@ class QuoteWidgetRenderer {
   }
 
   render() {
-    const container = this.createContainer();
-    const patternElement = document.createElement("div");
-    patternElement.classList.add("quote-widget-container--pattern");
-    patternElement.setAttribute("aria-hidden", "true");
-    const symbolElement = this.createSymbolElement();
-    const textElement = this.createTextElement();
-
-    container.appendChild(patternElement);
-    container.appendChild(this.createNavigation());
-    container.appendChild(symbolElement);
-    container.appendChild(textElement);
-
-    return container;
-  }
-
-  createContainer() {
     const container = document.createElement("div");
-    container.classList.add(
-      "flex",
-      "flex-col",
-      "justify-end",
-      "h-100",
-      "wraper",
+    container.append(
+      this.createNavigation(),
+      this.createSymbolElement(),
+      this.createTextElement(),
     );
     return container;
   }
@@ -37,7 +19,9 @@ class QuoteWidgetRenderer {
     const symbolDiv = document.createElement("div");
     symbolDiv.classList.add("quote-widget-container--symbol");
     symbolDiv.setAttribute("aria-hidden", "true");
-    symbolDiv.textContent = "”";
+    symbolDiv.innerHTML = `<svg viewBox="0 0 30 26" fill="currentColor" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 22Q7 17 7 13C-2 11 0 0 7 0Q14 0 14 8Q14 18 5 26ZM18 22Q23 17 23 13C14 11 16 0 23 0Q30 0 30 8Q30 18 21 26Z"/>
+    </svg>`;
     return symbolDiv;
   }
 

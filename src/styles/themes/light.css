@@ -134,22 +134,16 @@
   --date-day-shadow-color: #00132e9c;
 
   /* Weeks widget */
-  --weeks-background-start: #503392;
-  --weeks-background-end: #1e075b;
-  --weeks-border-start: #ffffff;
-  --weeks-border-highlight: #e17fff;
-  --weeks-border-accent: #7c3bff;
-  --weeks-border-end: #390fa9;
+  --weeks-background-start: #493475;
+  --weeks-background-end: #26173e;
+  --weeks-border-start: #7359a6;
+  --weeks-border-end: #594184;
   --weeks-cell-hover-border: #ffffff;
-  --weeks-past-background: #a99ce9;
-  --weeks-past-shadow-color: #1b0d62;
-  --weeks-future-background: #5f3da9;
-  --weeks-future-shadow-color: rgba(41, 12, 110, 0.5);
-  --weeks-current-background: #dfdcf8;
-  --weeks-current-shadow-color: #1b0d62;
-  --weeks-summary-text: #c6c0f2;
+  --weeks-past-background: #b4a2e1;
+  --weeks-future-background: #ffffff25;
+  --weeks-current-background: #f2ebff;
+  --weeks-summary-text: #cdbfe9;
   --weeks-summary-accent-text: #ffffff;
-  --weeks-summary-accent-shadow-color: #e17fff;
 
   /* Calendar widget */
   --calendar-background-start: #1d4b3e;
@@ -231,15 +225,15 @@
   --countdown-edit-icon: #93b7e5;
 
   /* Quote widget */
-  --quote-paper-background-start: #fffcf6 50%;
-  --quote-paper-background-end: #fff1e1;
-  --quote-text-weight: 450;
-  --quote-symbol-text: #edb1bd;
-  --quote-text: #595044;
-  --quote-accent-text: #bd3656;
-  --quote-navigation-background: #f5e8e8;
-  --quote-navigation-hover-background: #4822001a;
-  --quote-navigation-icon: #8f3651;
+  --quote-paper-background-start: #ffffff;
+  --quote-paper-background-end: #f8f8fc;
+  --quote-text-weight: 420;
+  --quote-symbol-text: #e8a6b7;
+  --quote-text: #514e60;
+  --quote-accent-text: #b84565;
+  --quote-navigation-background: #f6edf1;
+  --quote-navigation-hover-background: #9e658525;
+  --quote-navigation-icon: #943452;
 
   /* Music widget */
   --music-background-start: #872116;

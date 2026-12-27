@@ -14,6 +14,10 @@
   color: var(--quote-symbol-text);
 }
 
+:root[data-theme="light"] .quote-widget-container--symbol {
+  width: 16%;
+}
+
 .quote-widget-container--symbol svg {
   display: block;
   width: 100%;

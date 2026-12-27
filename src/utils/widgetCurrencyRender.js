@@ -54,12 +54,12 @@ export function widgetCurrencyRender(
 
   const currencyContent = `
           <div class="flex align-left flex-col justify-between h-100">
-              <div class="flex flex-col gap-10 wrap align-letf">
-                  <button id="currencyPair" class="flex justify-center currency--button">${defaultCurrencyName} / ${quoteCurrencyName}</button>
-                  <div id="rate" class="flex currency--rate">${quoteCurrencyValue}</div>
+              <div class="flex flex-col currency--summary">
+                  <button id="currencyPair" type="button" aria-expanded="false" data-currency="${quoteCurrencyCode}" class="currency--button currency--pair">${defaultCurrencyName} / ${quoteCurrencyName}</button>
+                  <div${quoteCurrencyValue.length > 7 ? " data-long" : ""} id="rate" class="flex currency--rate">${quoteCurrencyValue}</div>
               </div>
               <div class="flex justify-between w-100 currency--statistic">
-                  <div id="baseCurrency" class="currency--base">${defaultCurrencyName}</div>
+                  <span class="currency--label">Daily change</span>
                   <div id="percentageChange" class="flex align-center currency--percentage ${percentageClass}">${percentageChange}</div>
               </div>
           </div>

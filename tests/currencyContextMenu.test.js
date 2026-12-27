@@ -25,7 +25,7 @@ describe("currency menu initialization on opening", () => {
   function menuCodes() {
     return Array.from(
       document.querySelectorAll("#contextMenu button"),
-      (button) => button.textContent,
+      (button) => button.value,
     );
   }
 
@@ -214,6 +214,31 @@ describe("currency menu initialization on opening", () => {
       jest.advanceTimersByTime(300);
       expect(document.querySelector(".animation-circle")).toBeNull();
     }
+  });
+
+  test("finds full names, recovers from an empty result and keeps unknown codes", () => {
+    loadModule();
+    mountPage();
+    showContextMenu(["USD", "AED", "X123"], trigger);
+    const search = document.querySelector(".context-menu-search");
+    const filter = (value) => {
+      search.value = value;
+      search.dispatchEvent(new Event("input"));
+    };
+    filter("not a currency");
+    expect(document.querySelector("#contextMenu").textContent).toContain(
+      "No currencies found",
+    );
+    filter("arab EMIRATES");
+    expect(menuCodes()).toEqual(["AED"]);
+    expect(document.querySelector("#contextMenu small").textContent).toContain(
+      "United Arab Emirates",
+    );
+    filter("x12");
+    expect(menuCodes()).toEqual(["X123"]);
+    expect(document.querySelector("#contextMenu button").textContent).toBe(
+      "X123",
+    );
   });
 
   test("preserves search, currency selection and closing after choosing a result", () => {

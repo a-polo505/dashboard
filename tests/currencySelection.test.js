@@ -52,13 +52,13 @@ describe("currency selection without required browser storage", () => {
   function menuCodes() {
     return Array.from(
       document.querySelectorAll("#contextMenu li button"),
-      (button) => button.textContent,
+      (button) => button.value,
     );
   }
   function select(code) {
     const button = Array.from(
       document.querySelectorAll("#contextMenu li button"),
-    ).find((item) => item.textContent === code);
+    ).find((item) => item.value === code);
     expect(button).toBeDefined();
     button.click();
   }
@@ -144,6 +144,28 @@ describe("currency selection without required browser storage", () => {
     else global.fetch = originalFetch;
   });
 
+  test("marks the current currency and toggles the menu from the same button", async () => {
+    await initialize();
+    expect(document.querySelector(".currency--label").textContent).toBe(
+      "Daily change",
+    );
+    const trigger = document.getElementById("currencyPair");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    openMenu();
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const selected = document.querySelectorAll(
+      '#contextMenu button[aria-pressed="true"]',
+    );
+    expect(selected).toHaveLength(1);
+    expect(selected[0].value).toBe("UAH");
+    trigger.dispatchEvent(
+      new window.MouseEvent("mousedown", { bubbles: true }),
+    );
+    trigger.click();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.getElementById("contextMenu")).toBeNull();
+  });
+
   test("uses loaded rates for search and selection after the cache is deleted", async () => {
     saveCache();
     localStorage.setItem("userCurrency", "EUR");
@@ -151,7 +173,7 @@ describe("currency selection without required browser storage", () => {
     expectRate("EUR", 0.9);
     sessionStorage.clear();
     openMenu();
-    expect(menuCodes()).toEqual(["USD", "UAH", "EUR"]);
+    expect(menuCodes()).toEqual(["EUR", "USD", "UAH"]);
     const search = document.querySelector(".context-menu-search");
     search.value = " e ";
     search.dispatchEvent(new Event("input", { bubbles: true }));
@@ -224,7 +246,7 @@ describe("currency selection without required browser storage", () => {
     expectRate("EUR", 0.8);
     expectUpdated(refreshed);
     openMenu();
-    expect(menuCodes()).toEqual(["USD", "UAH", "EUR", "GBP"]);
+    expect(menuCodes()).toEqual(["EUR", "USD", "UAH", "GBP"]);
     select("GBP");
     expectRate("GBP", 0.7);
     expect(document.querySelector("#contextMenu")).toBeNull();
@@ -277,7 +299,7 @@ describe("currency selection without required browser storage", () => {
       await initialize();
       sessionStorage.setItem("currencySnapshot", cache);
       openMenu();
-      expect(menuCodes()).toEqual(["USD", "UAH", "EUR"]);
+      expect(menuCodes()).toEqual(["UAH", "USD", "EUR"]);
       select("EUR");
       expectRate("EUR", 0.9);
       expectUpdated(initial);
@@ -359,9 +381,7 @@ describe("currency selection without required browser storage", () => {
     openMenu();
     select("EUR");
     openMenu();
-    const oldButton = document.querySelector(
-      "#contextMenu li:last-child button",
-    );
+    const oldButton = document.querySelector("#contextMenu button[value=EUR]");
     const withoutEUR = {
       currencies: [
         {
@@ -385,7 +405,7 @@ describe("currency selection without required browser storage", () => {
     oldButton.click();
     expectRate("UAH", 41);
     openMenu();
-    expect(menuCodes()).toEqual(["USD", "UAH"]);
+    expect(menuCodes()).toEqual(["UAH", "USD"]);
   });
 
   test.each([null, { currencies: [{}] }, "network"])(
@@ -452,7 +472,7 @@ describe("currency selection without required browser storage", () => {
     await initialize();
     for (let count = 0; count < 3; count++) {
       openMenu();
-      expect(menuCodes()).toEqual(["USD", "UAH", "EUR"]);
+      expect(menuCodes()).toEqual(["UAH", "USD", "EUR"]);
       document.body.dispatchEvent(
         new window.MouseEvent("mousedown", { bubbles: true }),
       );

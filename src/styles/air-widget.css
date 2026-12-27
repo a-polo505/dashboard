@@ -1,130 +1,67 @@
 .air-widget-container {
-  background: linear-gradient(
-    140deg,
-    var(--air-background-start),
-    var(--air-background-end)
-  );
+  padding: 0;
 }
 
-.air-widget-container:after {
-  background: linear-gradient(
-    140deg,
-    var(--air-border-start),
-    var(--air-border-end)
-  );
+.air-widget-container.gradient-border::after {
+  background: none;
 }
 
-.air-widget-container--hours {
-  font-size: 64px;
-  font-weight: 800;
-  text-shadow: 0 0 2px var(--air-hours-shadow-color);
-}
-
-.air-widget-container--lable {
-  font-family: "Rubik", sans-serif;
-  font-optical-sizing: auto;
-}
-
-.air-widget-container--text {
-  font-size: 12px;
-  font-family: "Rubik", sans-serif;
-  font-optical-sizing: auto;
-  color: var(--air-recommendation-text);
-}
-
-.air-widget-container--icon {
-  opacity: 0.8;
-}
-
-.air-widget-container--lable {
-  font-size: 18px;
-}
-
-.smoke-box-container {
+.air-sky {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: auto;
+  inset: calc(-1 * var(--borderWidth));
+  border-radius: calc(26px + var(--borderWidth));
+  overflow: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--air-title);
+}
+
+.air-sky svg {
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 26px;
-  background-size: cover;
+}
+
+.air-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--borderWidth) var(--air-border);
+}
+
+.air-sky__title,
+.air-sky__note {
+  position: absolute;
+  left: 11%;
   z-index: 1;
-  overflow: hidden;
+  white-space: pre-line;
 }
 
-.smoke-box-container .smoke {
-  position: absolute;
-  top: -20%;
-  left: -50%;
-  transform: translate3d(0, 0, 0) rotate(0.01deg);
-  width: 200%;
-  height: 100%;
-  background: url("../images/img-smoke.png") center center no-repeat;
-  background-size: cover;
-  z-index: -10;
-  opacity: 0.5;
-  animation: smoke 120s infinite alternate;
+.air-sky__title {
+  top: 10.5%;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
 }
 
-.smoke-box-container .smoke-background {
-  position: absolute;
-  top: 0%;
-  left: -30%;
-  transform: translate3d(0, 0, 0) rotate(0.01deg);
-  width: 295%;
-  height: 100%;
-  background: url("../images/img-smoke.png") center center no-repeat;
-  background-size: cover;
-  z-index: -10;
-  opacity: 0.2;
-  animation: smoke-background 200s infinite alternate;
-}
-
-@keyframes smoke {
-  25% {
-    transform: translate3d(100px, 0, 0) rotate(0.01deg);
-  }
-  50% {
-    transform: translate3d(75px, -5px, 0) rotate(0.01deg);
-  }
-  75% {
-    transform: translate3d(45px, -10px, 0) rotate(0.01deg);
-  }
-  100% {
-    transform: translate3d(25px, -15px, 0) rotate(0.01deg);
-  }
-}
-
-@keyframes smoke-background {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
+.air-sky__note {
+  bottom: 10%;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.014em;
+  color: var(--air-note);
 }
 
 @media screen and (max-width: 480px) {
-  .air-widget-container {
-    padding: 24px;
+  .air-sky {
+    border-radius: calc(32px + var(--borderWidth));
   }
-  .air-widget-container--text {
-    font-size: 16px;
+  .air-sky__title {
+    font-size: 27px;
   }
-  .air-widget-container--hours {
-    font-size: 88px;
-  }
-  .air-widget-container--lable {
-    font-size: 24px;
-  }
-  .air-widget-container--icon svg {
-    width: 24px;
-    height: 24px;
-  }
-  .smoke-box-container {
-    border-radius: 33px;
+  .air-sky__note {
+    font-size: 17px;
   }
 }

@@ -231,7 +231,7 @@
   --countdown-edit-icon: #93b7e5;
 
   /* Quote widget */
-  --quote-paper-background-start: #fffcf6;
+  --quote-paper-background-start: #fffcf6 50%;
   --quote-paper-background-end: #fff1e1;
   --quote-text-weight: 450;
   --quote-symbol-text: #edb1bd;

@@ -183,7 +183,7 @@
   --bookmarks-tile-hover-shadow-color: #5068ff33;
   --bookmarks-title-text: #114db3;
   --bookmarks-icon: #114db3;
-  --bookmarks-count-text: rgba(91, 128, 194, 0.8);
+  --bookmarks-count-text: rgba(91, 128, 194, 1);
   --bookmarks-link-text: #114db3;
 
   /* Bookmark tiles */

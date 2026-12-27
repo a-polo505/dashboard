@@ -137,7 +137,7 @@ describe("bookmark wheel scrolling", () => {
       expect(link.textContent.trim()).toBe(bookmarks[index].text);
     });
     expect(document.querySelector(".link-total").textContent).toBe(
-      `Total bookmarks: ${bookmarks.length}`,
+      `${bookmarks.length} bookmarks`,
     );
   });
 });

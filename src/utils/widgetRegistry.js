@@ -5,6 +5,7 @@ import { WeeksWidget } from "../components/widgets/weeksWidget/weeksWidget.js";
 import { AirWidget } from "../components/widgets/airWidget/airWidget.js";
 import { QuoteWidget } from "../components/widgets/quoteWidget/quoteWidget.js";
 import { DateCountdownWidget } from "../components/widgets/dateCountdownWidget/dateCountdownWidget.js";
+import { FocusTimerWidget } from "../components/widgets/focusTimerWidget/focusTimerWidget.js";
 import { MusicWidget } from "../components/widgets/musicWidget/musicWidget.js";
 import { BookmarksWidget } from "../components/widgets/bookmarksWidget/bookmarksWidget.js";
 import { CalendarWidget } from "../components/widgets/calendarWidget/calendarWidget.js";
@@ -50,6 +51,11 @@ export const widgetDefinitions = Object.freeze(
       id: "countdown",
       name: "Countdown",
       mount: () => new DateCountdownWidget().dateCountDownContainer.container,
+    },
+    {
+      id: "focus",
+      name: "Focus Timer",
+      mount: () => new FocusTimerWidget().focusTimerWidgetContainer.container,
     },
     {
       id: "music",

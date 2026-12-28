@@ -1,0 +1,167 @@
+.focus-timer-widget-container {
+  padding: 0;
+  background: var(--focus-timer-background);
+  color: var(--focus-timer-text);
+}
+.focus-timer-widget-container::before,
+.focus-timer-widget-container.gradient-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.focus-timer-widget-container::before {
+  border-top: 1px solid var(--focus-timer-highlight);
+}
+.focus-timer-widget-container.gradient-border::after {
+  width: auto;
+  height: auto;
+  background: none;
+  outline: 1px solid var(--focus-timer-border);
+  z-index: auto;
+}
+.focus-timer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  container-type: inline-size;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.focus-timer__gauge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.focus-timer__handle {
+  touch-action: none;
+  pointer-events: stroke;
+  cursor: grab;
+}
+.focus-timer__handle:active {
+  cursor: grabbing;
+}
+.focus-timer:not([data-mode="ready"]) .focus-timer__handle {
+  pointer-events: none;
+}
+.focus-timer__index {
+  color: var(--focus-timer-accent);
+  pointer-events: none;
+}
+.focus-timer:not([data-mode="ready"]) .focus-timer__index {
+  display: none;
+}
+.focus-timer__ticks rect {
+  fill: var(--focus-timer-tick);
+  transition:
+    fill 0.14s,
+    height 0.15s,
+    y 0.15s;
+}
+.focus-timer__ticks .is-lit {
+  fill: var(--focus-timer-accent);
+}
+.focus-timer__action svg {
+  width: 43.18%;
+  height: 43.18%;
+}
+.focus-timer__range {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+.focus-timer:has(.focus-timer__range:focus-visible) {
+  outline: 2px solid var(--focus-timer-accent);
+  outline-offset: 3px;
+}
+.focus-timer__time,
+.focus-timer__mode {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  text-align: center;
+  pointer-events: none;
+  line-height: 1;
+}
+.focus-timer__time {
+  top: 37.714%;
+  font-size: 22.286cqi;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.focus-timer__mode {
+  top: 26.857%;
+  color: var(--focus-timer-label);
+  font-size: 6.857cqi;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.focus-timer button {
+  position: absolute;
+  bottom: 6.286%;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 25.143%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--focus-timer-pause);
+  color: var(--focus-timer-text);
+  box-shadow: var(--focus-timer-button-shadow);
+  transition:
+    transform 0.16s,
+    filter 0.16s;
+}
+.focus-timer button[hidden] {
+  display: none;
+}
+.focus-timer button:hover {
+  filter: brightness(1.15);
+}
+.focus-timer button:active {
+  transform: scale(0.92);
+}
+.focus-timer button:focus-visible {
+  outline: 2px solid var(--focus-timer-text);
+  outline-offset: 2px;
+}
+.focus-timer:not([data-mode="running"]) .focus-timer__action {
+  background: var(--focus-timer-accent);
+  color: var(--focus-timer-action);
+}
+.focus-timer .focus-timer__back {
+  left: auto;
+  right: 0;
+  bottom: 0;
+  color: var(--focus-timer-reset);
+  background: none;
+  box-shadow: none;
+}
+.focus-timer .focus-timer__back:hover {
+  color: var(--focus-timer-text);
+}
+.focus-timer .focus-timer__back svg {
+  width: 34.09%;
+  height: 34.09%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-timer * {
+    transition: none !important;
+  }
+}

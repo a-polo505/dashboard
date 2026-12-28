@@ -11,6 +11,7 @@
 @import url("flex.css");
 @import url("icon-button.css");
 @import url("theme-toggle.css");
+@import url("sound-toggle.css");
 @import url("grid-editor.css");
 @import url("currency-widget.css");
 @import url("context-menu.css");
@@ -22,6 +23,7 @@
 @import url("air-widget.css");
 @import url("time-widget.css");
 @import url("datecount-widget.css");
+@import url("focus-timer-widget.css");
 @import url("custom-flatpickr.css");
 @import url("quote-widget.css");
 @import url("music-widget.css");
@@ -348,5 +350,15 @@ header {
   }
   .tooltip {
     font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  header.p-24 {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 8px;
   }
 }

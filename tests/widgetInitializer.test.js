@@ -21,6 +21,7 @@ describe("explicit widget initialization", () => {
     "air",
     "quote",
     "countdown",
+    "focus",
     "music",
     "bookmarks",
     "calendar",
@@ -36,6 +37,7 @@ describe("explicit widget initialization", () => {
     "air-widget-container",
     "quote-widget-container",
     "datecount-widget-container",
+    "focus-timer-widget-container",
     "music-widget-container",
     "bookmarks-widget-container",
     "calendar-widget-container",
@@ -90,11 +92,11 @@ describe("explicit widget initialization", () => {
     expect(elementEvents).not.toHaveBeenCalled();
   });
 
-  test("mounts and registers all 13 widgets in default visual order without loading rates", () => {
+  test("mounts and registers all 14 widgets in default visual order without loading rates", () => {
     const dashboard = initializeWidgets();
     const containers = [...document.querySelector(".widgets").children];
 
-    expect(dashboard.widgets).toHaveLength(13);
+    expect(dashboard.widgets).toHaveLength(14);
     expect(containers).toHaveLength(widgetClasses.length);
     expect(dashboard.widgets.map((widget) => widget.id)).toEqual(widgetIds);
     expect(containers.map((container) => container.dataset.widgetId)).toEqual(
@@ -104,7 +106,7 @@ describe("explicit widget initialization", () => {
       containers,
     );
     expect(new Set(dashboard.widgets.map((widget) => widget.name)).size).toBe(
-      13,
+      14,
     );
     expect(
       Object.fromEntries(dashboard.widgets.map(({ id, name }) => [id, name])),
@@ -117,6 +119,7 @@ describe("explicit widget initialization", () => {
       air: "Fresh Air",
       quote: "Quote",
       countdown: "Countdown",
+      focus: "Focus Timer",
       music: "Music",
       bookmarks: "Bookmarks",
       calendar: "Calendar",
@@ -147,7 +150,7 @@ describe("explicit widget initialization", () => {
     expect([...document.querySelector(".widgets").children]).toEqual(
       containers,
     );
-    expect(first.widgets).toHaveLength(13);
+    expect(first.widgets).toHaveLength(14);
     expect(interval).toHaveBeenCalledTimes(1);
     expect(jest.getTimerCount()).toBe(timerCount);
     expect(documentEvents).toHaveBeenCalledTimes(documentEventCount);
@@ -246,7 +249,7 @@ describe("explicit widget initialization", () => {
     expect(elementEvents).not.toHaveBeenCalled();
 
     document.body.innerHTML = '<div class="widgets"></div>';
-    expect(initializeWidgets().widgets).toHaveLength(13);
+    expect(initializeWidgets().widgets).toHaveLength(14);
   });
 
   test("keeps the time widget refresh working without replacing its container", () => {
@@ -279,7 +282,7 @@ describe("explicit widget initialization", () => {
     expect(document.querySelector(".tooltip").textContent).toBe(
       "Remaining time until end of day: 24.7%",
     );
-    expect(document.querySelector(".widgets").children).toHaveLength(13);
+    expect(document.querySelector(".widgets").children).toHaveLength(14);
     expect(interval).toHaveBeenCalledTimes(1);
   });
 
@@ -306,7 +309,7 @@ describe("explicit widget initialization", () => {
 
     const dashboard = initializeWidgets();
 
-    expect(dashboard.widgets).toHaveLength(13);
+    expect(dashboard.widgets).toHaveLength(14);
     expect(document.querySelectorAll(".coffee-cup")).toHaveLength(6);
     expect(
       document.querySelector(".contact-author-widget-container"),
@@ -317,7 +320,7 @@ describe("explicit widget initialization", () => {
   test("starts all widgets with an invalid saved countdown date", () => {
     localStorage.setItem("selectedDate", "invalid");
 
-    expect(initializeWidgets().widgets).toHaveLength(13);
+    expect(initializeWidgets().widgets).toHaveLength(14);
     expect(
       document.querySelector(".datecount-widget-container").textContent,
     ).not.toContain("NaN");

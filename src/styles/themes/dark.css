@@ -138,9 +138,9 @@
   --weeks-border-start: #7359a6;
   --weeks-border-end: #594184;
   --weeks-cell-hover-border: #ffffff;
-  --weeks-past-background: #b4a2e1;
+  --weeks-past-background: #a693d0;
   --weeks-future-background: #ffffff25;
-  --weeks-current-background: #f2ebff;
+  --weeks-current-background: #faf7ff;
   --weeks-summary-text: #cdbfe9;
   --weeks-summary-accent-text: #ffffff;
 
@@ -153,18 +153,18 @@
   --calendar-weekday-text: #bae0cf;
   --calendar-today-background: #ff463a;
   --calendar-today-text: #ffffff;
-  --calendar-weekend-text: #5cab8e;
+  --calendar-weekend-text: #75bda2;
 
   /* Coffee widget */
-  --coffee-background-start: #54372f;
-  --coffee-background-end: #2e1d17;
-  --coffee-border-start: #54372f;
-  --coffee-border-end: #2e1d17;
-  --coffee-text: #b69b88;
+  --coffee-background-start: #503a32;
+  --coffee-background-end: #30221d;
+  --coffee-border-start: var(--coffee-background-start);
+  --coffee-border-end: var(--coffee-background-end);
+  --coffee-text: #f0d9c8;
   --coffee-max-cups-text: #d9d9d9;
-  --coffee-filled-icon-drink: #ab604b;
-  --coffee-filled-icon-outline: #d9d9d9;
-  --coffee-empty-icon-outline: #614132;
+  --coffee-filled-icon-drink: #bf7958;
+  --coffee-filled-icon-outline: #f5e4d3;
+  --coffee-empty-icon-outline: #a78067;
 
   /* Bookmarks widget */
   --bookmarks-background-start: #d5deff;

@@ -11,7 +11,7 @@
 }
 
 .currency--summary {
-  gap: 13px;
+  gap: 20px;
 }
 
 .currency--button {
@@ -58,10 +58,10 @@
 }
 
 .currency--rate {
-  font-size: 27px;
-  font-weight: 720;
+  font-size: 28px;
+  font-weight: 650;
   line-height: 1.13;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--currency-rate-text);
 }
 
@@ -78,7 +78,7 @@
 }
 
 .currency--label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--currency-muted);
 }

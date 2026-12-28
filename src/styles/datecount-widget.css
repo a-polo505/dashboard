@@ -27,10 +27,11 @@
   position: absolute;
   left: 11%;
   top: 34%;
+  color: #eef3ff;
   width: 78%;
   font-size: 10cqw;
-  line-height: 1.14;
-  font-weight: 700;
+  line-height: 1.2;
+  font-weight: 500;
 }
 
 .countdown__number {
@@ -38,7 +39,7 @@
   top: auto;
   bottom: 32.45%;
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", sans-serif;
-  font-weight: 900;
+  font-weight: 650;
   font-size: min(39.55cqw, calc(100cqw / var(--countdown-digits)));
   letter-spacing: -0.04em;
   line-height: 1;
@@ -60,7 +61,7 @@
   left: 18%;
   bottom: 11%;
   width: 64%;
-  height: 17%;
+  height: 20%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +70,7 @@
   border-radius: 999px;
   background: var(--countdown-button-background);
   color: var(--countdown-button-text);
-  font: 600 6.5cqw "Inter", sans-serif;
+  font: 600 6.9cqw "Inter", sans-serif;
   cursor: pointer;
 }
 

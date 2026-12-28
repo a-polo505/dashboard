@@ -246,23 +246,20 @@
   --music-bubble-secondary-background: #ea4126;
 
   /* Contact author widget */
-  --contact-background-start: #3a2765;
-  --contact-background-middle: #241476;
-  --contact-background-end: #0c0049;
-  --contact-twitter-icon: #debeff;
-  --contact-bluesky-icon: #debeff;
-  --contact-twitter-background-start: #391f8c;
-  --contact-twitter-background-end: #4b2587;
-  --contact-bluesky-background-start: #442083;
-  --contact-bluesky-background-end: #42197c;
-  --contact-button-border-start: #ff9aff;
-  --contact-button-border-middle: #a356ff;
-  --contact-button-border-end: #6532b6;
-  --contact-twitter-border-highlight: #ff9dff;
-  --contact-button-hover-background-start: #4d137a;
-  --contact-button-hover-background-end: #42197c;
-  --contact-secondary-text-start: #fcaefc;
-  --contact-secondary-text-end: #d978fc;
+  --contact-background:
+    radial-gradient(ellipse at 93% 0, #efe9ff, transparent 64%),
+    linear-gradient(150deg, #d9d7fd, #bbb7ed);
+  --contact-title: #282441;
+  --contact-secondary-text: #4e496e;
+  --contact-icon: #39335d;
+  --contact-button-background-start: #ffffff83;
+  --contact-button-background-end: #ffffff67;
+  --contact-button-border-start: #ffffffa0;
+  --contact-button-border-middle: #ffffff66;
+  --contact-button-border-end: #ffffff43;
+  --contact-twitter-border-highlight: #ffffffad;
+  --contact-button-hover-background-start: #ffffffc9;
+  --contact-button-hover-background-end: #ffffff94;
 
   /* Date picker (Flatpickr) */
   --datepicker-background: #102651;

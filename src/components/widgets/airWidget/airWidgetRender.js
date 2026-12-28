@@ -14,22 +14,26 @@ export class AirWidgetRenderer {
       <span class="air-sky__title"></span>
       <span class="air-sky__note"></span>
     `;
-    this.moonMask = `url(#moon-${id})`;
-    this.orb = this.sky.querySelector(".air-sky__orb");
-    this.disc = this.sky.querySelector(".air-sky__disc");
+    this.light = this.sky.querySelector(".air-sky__light");
+    this.blur = this.sky.querySelector("feGaussianBlur");
     this.title = this.sky.querySelector(".air-sky__title");
     this.note = this.sky.querySelector(".air-sky__note");
     return this.sky;
   }
 
   update(date) {
-    const scene = getLivingSky(date);
-    const names = ["high", "mid", "low", "middle", "near", "sun"];
-    names.forEach((name, index) => {
-      this.sky.style.setProperty(`--air-${name}`, scene.colors[index]);
-    });
-    this.orb.setAttribute("transform", `translate(${scene.x} ${scene.y})`);
-    this.disc.setAttribute("mask", scene.moon ? this.moonMask : "none");
+    this.renderScene(getLivingSky(date));
+  }
+
+  renderScene(scene) {
+    for (const [key, color] of Object.entries(scene.palette)) {
+      this.sky.style.setProperty(`--air-${key}`, color);
+    }
+    const { x, angle, blur, opacity } = scene.light;
+    this.sky.dataset.period = scene.period;
+    this.light.setAttribute("transform", `translate(${x} 0) skewX(${angle})`);
+    this.light.setAttribute("opacity", opacity);
+    this.blur.setAttribute("stdDeviation", blur);
     if (this.title.textContent !== scene.title)
       this.title.textContent = scene.title;
     if (this.note.textContent !== scene.note)

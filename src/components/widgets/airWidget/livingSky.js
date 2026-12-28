@@ -1,115 +1,139 @@
 const periods = [
   {
     start: 5,
+    name: "dawn",
+    frame: { hour: 6.5, x: 55, angle: -32, blur: 2, opacity: 0.84 },
+    surface: 0xd7b799,
+    ink: 0x302119,
+    light: 0xffe7b9,
     title: "Good\nmorning.",
-    notes: [
-      "Start your day\nwith fresh air.",
-      "Open the window.\nLet the day in.",
-      "A quiet moment\nbefore the rush.",
-    ],
+    note: "Start your day\nwith fresh air.",
   },
   {
     start: 8,
+    name: "morning",
+    frame: { hour: 9, x: 38, angle: -21, blur: 1.3, opacity: 0.92 },
+    surface: 0xd6d0bd,
+    ink: 0x292d28,
+    light: 0xfff8da,
     title: "Step\noutside.",
-    notes: [
-      "Enjoy the\nmorning light.",
-      "Take the long\nway home.",
-      "Find a little\npatch of sun.",
-    ],
+    note: "Enjoy the\nmorning light.",
   },
   {
     start: 12,
+    name: "noon",
+    frame: { hour: 13, x: 23, angle: -9, blur: 1, opacity: 0.82 },
+    surface: 0xc3ccc9,
+    ink: 0x182820,
+    light: 0xfffef2,
     title: "Take\na break.",
-    notes: [
-      "A little walk\nsounds nice.",
-      "Stretch your legs.\nLook at the sky.",
-      "Give your eyes\na change of view.",
-    ],
+    note: "A little walk\nsounds nice.",
   },
   {
     start: 16,
+    name: "afternoon",
+    frame: { hour: 17.5, x: 33, angle: 24, blur: 1.6, opacity: 0.85 },
+    surface: 0xcca17b,
+    ink: 0x331f17,
+    light: 0xffdb98,
     title: "Golden\nhour.",
-    notes: [
-      "Catch the last\nrays of sunshine.",
-      "Watch the sky\nchange colors.",
-      "One more stroll\nbefore dusk?",
-    ],
+    note: "Catch the last\nrays of sunshine.",
   },
   {
     start: 19,
+    name: "evening",
+    frame: { hour: 20.5, x: 49, angle: 32, blur: 2.5, opacity: 0.29 },
+    surface: 0x343844,
+    ink: 0xfcf3df,
+    light: 0xd2bda4,
     title: "Slow\ndown.",
-    notes: [
-      "You’ve done\nenough for today.",
-      "Leave a little time\nfor yourself.",
-      "Let the day\nsettle quietly.",
-    ],
+    note: "You’ve done\nenough for today.",
   },
   {
     start: 22,
+    name: "night",
+    frame: { hour: 23, x: 57, angle: 38, blur: 3, opacity: 0.22 },
+    surface: 0x202831,
+    ink: 0xe2ecfa,
+    light: 0x95abc7,
     title: "Sweet\ndreams.",
-    notes: [
-      "Tomorrow is a\nnew beginning.",
-      "The rest can wait\nuntil morning.",
-      "Time to turn\nthe lights down.",
-    ],
+    note: "Tomorrow is a\nnew beginning.",
   },
 ];
 
-// Sky top, center, horizon, ridge, foreground, sun or moon.
-const night = ["131538", "25305e", "3d4680", "2c325d", "141b3a", "f4faff"];
-const noon = ["143270", "3669a4", "6fb8f5", "355681", "143153", "fffbea"];
-// prettier-ignore
-const frames = [
-  [0, night],
-  [4.5, night],
-  [5.5, ["232251", "624e7b", "ba849a", "463a6a", "232345", "fff8ea"]],
-  [6.5, ["303973", "91667e", "f2aaa2", "52466e", "292a4a", "fffcec"]],
-  [8, ["243e76", "567ca9", "abceeb", "425c82", "1d3857", "fffdf2"]],
-  [11, noon],
-  [15, noon],
-  [17, ["20396c", "5c6f98", "b3b8c7", "454976", "1f2b4b", "fffced"]],
-  [18.5, ["3e2756", "945459", "f68d61", "5a3a60", "2d213d", "fffae6"]],
-  [19.5, ["211b46", "633a61", "bc5e74", "3d3262", "1d1b3c", "fff0e5"]],
-  [21, ["161842", "3f4076", "866ca0", "3b3869", "1b1f43", "fffcf6"]],
-  [22.5, night],
-  [24, night],
-];
+function channels(hex) {
+  return [hex >> 16, (hex >> 8) & 255, hex & 255];
+}
 
-function getPalette(hour) {
-  const next = frames.findIndex(([time]) => time > hour);
-  const [from, start] = frames[next - 1];
-  const [to, end] = frames[next];
-  const progress = (hour - from) / (to - from);
-  return start.map((color, index) => {
-    const channels = [0, 2, 4].map((offset) => {
-      const a = parseInt(color.slice(offset, offset + 2), 16);
-      const b = parseInt(end[index].slice(offset, offset + 2), 16);
-      return Math.round(a + (b - a) * progress);
-    });
-    return `rgb(${channels.join(", ")})`;
+function blend(from, to, progress) {
+  return from.map((value, i) => Math.round(value + (to[i] - value) * progress));
+}
+
+function luminance(rgb) {
+  const [r, g, b] = rgb.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function getPalette(from, to, progress) {
+  // Hold the night colors until 03:30, then fade into dawn.
+  const dawn = from.name === "night";
+  const t = dawn ? Math.max(0, (progress - 0.6) / 0.4) : progress;
+  const weight = t * t * (3 - 2 * t);
+  const color = (key) => blend(channels(from[key]), channels(to[key]), weight);
+  const surface = color("surface");
+  let ink = color("ink");
+
+  // Switch text polarity near mid-grey instead of fading through the background.
+  if (from !== to && (dawn || from.name === "afternoon")) {
+    const brightness = luminance(surface);
+    const day = dawn ? to : from;
+    const night = dawn ? from : to;
+    const darkText = brightness > 0.18;
+    ink = blend(
+      darkText ? [2, 3, 3] : [255, 255, 255],
+      channels(darkText ? day.ink : night.ink),
+      Math.min(1, Math.abs(brightness - 0.18) / 0.16),
+    );
+  }
+
+  const rgb = (values) => `rgb(${values.join(", ")})`;
+  return { surface: rgb(surface), light: rgb(color("light")), ink: rgb(ink) };
+}
+
+export function getSkyAtHour(hour, smooth = true) {
+  const last = periods[periods.length - 1];
+  const period = periods.reduce(
+    (active, candidate) => (hour >= candidate.start ? candidate : active),
+    last,
+  );
+  const next = periods.findIndex(({ frame }) => frame.hour > hour);
+  const from = periods[next - 1] ?? last;
+  const to = periods[next] ?? periods[0];
+  const elapsed = (hour - from.frame.hour + 24) % 24;
+  const duration = (to.frame.hour - from.frame.hour + 24) % 24;
+  const progress = elapsed / duration;
+  const mix = (key) =>
+    from.frame[key] + (to.frame[key] - from.frame[key]) * progress;
+
+  return {
+    period: period.name,
+    title: period.title,
+    note: period.note,
+    palette: smooth
+      ? getPalette(from, to, progress)
+      : getPalette(period, period, 0),
+    light: {
+      x: mix("x"),
+      angle: mix("angle"),
+      blur: mix("blur"),
+      opacity: mix("opacity"),
+    },
+  };
 }
 
 export function getLivingSky(date) {
-  const hour = date.getHours() + date.getMinutes() / 60;
-  const period = periods.reduce(
-    (active, candidate) => (hour >= candidate.start ? candidate : active),
-    periods[periods.length - 1],
-  );
-  // Start a new set of notes at dawn, keeping the same night across midnight.
-  const day =
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000 -
-    (hour < periods[0].start ? 1 : 0);
-  const moon = hour < 5.5 || hour >= 20;
-  const progress = moon ? ((hour + 4) % 24) / 9.5 : (hour - 5.5) / 14.5;
-  const arc = Math.sin(Math.PI * progress);
-
-  return {
-    title: period.title,
-    note: period.notes[day % period.notes.length],
-    colors: getPalette(hour),
-    moon,
-    x: 137 + progress * 28,
-    y: moon ? 126 - 91 * arc ** 0.53 : 125 - 90 * arc ** 0.79,
-  };
+  return getSkyAtHour(date.getHours() + date.getMinutes() / 60);
 }

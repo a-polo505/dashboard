@@ -4,9 +4,9 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: './src/app.js',
+  entry: { main: './src/app.js', air: './src/air.js' },
   output: {
-    filename: 'bundle.js',
+    filename: ({ chunk }) => chunk.name === 'main' ? 'bundle.js' : '[name].js',
     path: path.resolve(__dirname, 'dist'),
   },
   module: {
@@ -36,12 +36,18 @@ module.exports = {
   plugins: [
 
     new MiniCssExtractPlugin({
-      filename: 'styles.css',
+      filename: ({ chunk }) => chunk.name === 'main' ? 'styles.css' : '[name].css',
     }),
 
     new HtmlWebpackPlugin({
       template: 'index.html',
+      chunks: ['main'],
       favicon: './src/images/favicon.png',
+    }),
+    new HtmlWebpackPlugin({
+      template: 'air.html',
+      filename: 'air.html',
+      chunks: ['air'],
     }),
     new CopyWebpackPlugin({
       patterns: [

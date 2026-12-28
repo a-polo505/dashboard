@@ -1,9 +1,18 @@
-.quote-widget-container:after {
-  background: linear-gradient(
+.quote-widget-container::after {
+  --quote-paper: linear-gradient(
     180deg,
     var(--quote-paper-background-start),
     var(--quote-paper-background-end)
   );
+  background: var(--quote-paper);
+}
+
+:root[data-theme="light"] .quote-widget-container::after {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background:
+    var(--quote-paper) padding-box,
+    var(--quote-border) border-box;
 }
 
 .quote-widget-container--symbol {

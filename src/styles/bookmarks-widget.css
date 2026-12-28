@@ -1,15 +1,24 @@
 .bookmarks-widget-container {
   padding: 0px !important;
-  background: linear-gradient(
+  --bookmarks-background: linear-gradient(
     180deg,
     var(--bookmarks-background-start),
     var(--bookmarks-background-end)
   );
+  background: var(--bookmarks-background);
   position: relative;
 }
 
 .bookmarks-widget-container::after {
   background: var(--bookmarks-border);
+}
+
+:root[data-theme="light"] .bookmarks-widget-container::after {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background:
+    var(--bookmarks-background) padding-box,
+    var(--bookmarks-border) border-box;
 }
 
 .bookmarks-widget-container .header {

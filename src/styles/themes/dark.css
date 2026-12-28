@@ -192,14 +192,6 @@
   --bookmarks-mobbin-background: #111111;
   --bookmarks-medium-background: #000000;
 
-  /* Air widget */
-  --air-title: #ffffff;
-  --air-note: #f0f5ff;
-  --air-border: #ffffff24;
-  --air-sky-shade: #051837;
-  --air-ridge-shade: #091627;
-  --air-bottom-shade: #030d21;
-
   /* Day progress widget */
   --time-background-start: #363a7e;
   --time-background-end: #000223;
@@ -226,7 +218,7 @@
   /* Quote widget */
   --quote-paper-background-start: #35252e;
   --quote-paper-background-end: #211820;
-  --quote-text-weight: 450;
+  --quote-text-weight: 420;
   --quote-symbol-text: #b86d83;
   --quote-text: #f6e9ed;
   --quote-accent-text: #ff8faa;

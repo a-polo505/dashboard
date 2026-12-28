@@ -170,7 +170,7 @@
   /* Bookmarks widget */
   --bookmarks-background-start: #d5deff;
   --bookmarks-background-end: #ffffff;
-  --bookmarks-border: #ffffff;
+  --bookmarks-border: linear-gradient(180deg, #c6d2f9, #dfe3f6);
   --bookmarks-tile-shadow-color: #304af222;
   --bookmarks-tile-hover-shadow-color: #5068ff33;
   --bookmarks-title-text: #114db3;
@@ -192,14 +192,6 @@
   --bookmarks-layers-background: #ffffff;
   --bookmarks-mobbin-background: #111111;
   --bookmarks-medium-background: #000000;
-
-  /* Air widget */
-  --air-title: #ffffff;
-  --air-note: #f0f5ff;
-  --air-border: #ffffff24;
-  --air-sky-shade: #051837;
-  --air-ridge-shade: #091627;
-  --air-bottom-shade: #030d21;
 
   /* Day progress widget */
   --time-background-start: #363a7e;
@@ -227,6 +219,7 @@
   /* Quote widget */
   --quote-paper-background-start: #ffffff;
   --quote-paper-background-end: #f8f8fc;
+  --quote-border: linear-gradient(180deg, #e8e7f2, #dddcf0);
   --quote-text-weight: 420;
   --quote-symbol-text: #e8a6b7;
   --quote-text: #514e60;

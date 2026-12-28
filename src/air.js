@@ -35,6 +35,9 @@ function render() {
 }
 
 function updatePalette() {
+  document
+    .querySelector("#preview")
+    .classList.toggle("soft-ink", smooth.checked);
   const stops = [];
   for (let m = 0; m < minutesPerDay; m += 5) {
     const color = getSkyAtHour(m / 60, smooth.checked).palette.surface;

@@ -46,6 +46,11 @@ h1 {
 #preview .air-sky {
   border-radius: 15.65%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  #preview.soft-ink .air-sky {
+    transition: color 550ms ease-out;
+  }
+}
 section {
   background: #ffffffdf;
   border: 1px solid #deddf0;

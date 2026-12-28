@@ -194,16 +194,15 @@
   --bookmarks-medium-background: #000000;
 
   /* Day progress widget */
-  --time-background-start: #363a7e;
-  --time-background-end: #000223;
-  --time-border-start: rgba(54, 58, 126, 0.8);
-  --time-border-end: #363a7e;
-  --time-label-text: #d9c4ff;
-  --time-progress-text: #ffffff;
-  --time-progress-track: #201e43;
-  --time-progress-marker: #ffffff;
-  --time-progress-gradient-start: #7afb7a;
-  --time-progress-gradient-end: #a87ff2;
+  --time-background-start: #303650;
+  --time-background-end: #141b2d;
+  --time-border: #505a70;
+  --time-label-text: #b6c0d3;
+  --time-progress-text: #fafbff;
+  --time-progress-track: #333c53;
+  --time-progress-marker: #d5eee2;
+  --time-progress-gradient-start: #8bcbb1;
+  --time-progress-gradient-end: #b3a5d6;
 
   /* Countdown widget */
   --countdown-background-start: #204780;

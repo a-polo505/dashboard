@@ -229,10 +229,11 @@ describe("grid editing with real widgets and mocked network", () => {
         .filter((node) => !node.hidden)
         .map((node) => node.dataset.widgetId);
 
-    expect(visibleIds()).toEqual(["currency", "clock"]);
+    expect(visibleIds()).toEqual(["currency", "clock", "focus"]);
     expect([...grid.children].map((node) => node.dataset.widgetId)).toEqual([
       ...savedIds,
       "clock",
+      "focus",
     ]);
     begin();
     expect(
@@ -250,19 +251,19 @@ describe("grid editing with real widgets and mocked network", () => {
       const original = widgets.find((widget) => widget.id === id).container;
       expect(original.closest(".grid-widget").hidden).toBe(false);
     }
-    expect(visibleIds()).toEqual([...savedIds, "clock"]);
-    expect(grid.querySelectorAll(".Container")).toHaveLength(13);
-    expect(new Set(widgets.map(({ container }) => container)).size).toBe(13);
+    expect(visibleIds()).toEqual([...savedIds, "clock", "focus"]);
+    expect(grid.querySelectorAll(".Container")).toHaveLength(14);
+    expect(new Set(widgets.map(({ container }) => container)).size).toBe(14);
     expect(localStorage.getItem("dashboardLayout")).toBe(raw);
     cancel();
-    expect(visibleIds()).toEqual(["currency", "clock"]);
+    expect(visibleIds()).toEqual(["currency", "clock", "focus"]);
     expect(localStorage.getItem("dashboardLayout")).toBe(raw);
 
     begin();
     button("addWidgetButton").click();
     button("addWidgetMenu").querySelector("button").click();
     button("saveLayoutButton").click();
-    expect(visibleIds()).toEqual(["contact", "currency", "clock"]);
+    expect(visibleIds()).toEqual(["contact", "currency", "clock", "focus"]);
     expect(JSON.parse(localStorage.getItem("dashboardLayout"))).toEqual({
       version: 1,
       widgets: [
@@ -271,11 +272,33 @@ describe("grid editing with real widgets and mocked network", () => {
           is_remove: entry.id === "contact" ? false : entry.is_remove,
         })),
         { id: "clock", is_remove: false },
+        { id: "focus", is_remove: false },
       ],
     });
     expect(new Set(grid.children)).toEqual(
       new Set(widgets.map(({ container }) => container)),
     );
+  });
+
+  test("keeps Focus Timer running while editing, hiding and restoring it", () => {
+    const focus = widgets.find(({ id }) => id === "focus").container;
+    const action = focus.querySelector("button");
+    action.click();
+    begin();
+    action.click();
+    document.querySelector('[data-remove-widget="focus"]').click();
+    expect(focus.closest(".grid-widget").hidden).toBe(true);
+    jest.advanceTimersByTime(2000);
+    button("addWidgetButton").click();
+    [...button("addWidgetMenu").querySelectorAll("button")]
+      .find((node) => node.textContent === "Focus Timer")
+      .click();
+    button("saveLayoutButton").click();
+    expect(focus.parentElement).toBe(button("app"));
+    expect(focus.querySelector("button")).toBe(action);
+    expect(focus.querySelector('[role="timer"]').textContent).toBe("24:58");
+    action.click();
+    expect(action.getAttribute("aria-label")).toBe("Resume");
   });
 
   test("hides and restores Clock without replacing its artwork or affecting Day Progress", () => {

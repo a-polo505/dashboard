@@ -218,6 +218,25 @@
   --countdown-date-text: #c4dcff;
   --countdown-edit-icon: #93b7e5;
 
+  /* Focus Timer */
+  --focus-timer-background: radial-gradient(
+    ellipse at 50% 73%,
+    #302122 0%,
+    #201d20 50%,
+    #19191c 100%
+  );
+  --focus-timer-text: #fffaf6;
+  --focus-timer-label: #dfcbc4;
+  --focus-timer-accent: #ff714c;
+  --focus-timer-tick: #484345;
+  --focus-timer-action: #231b1a;
+  --focus-timer-pause: linear-gradient(#484042, #302c30);
+  --focus-timer-reset: #c7bdbb;
+  --focus-timer-border: #0e0d11;
+  --focus-timer-highlight: #ffffff25;
+  --focus-timer-button-shadow: inset 0 1px 1px #ffffff45,
+    inset 0 0 0 1px #ffffff12, 0 2px 4px #0b090a70;
+
   /* Quote widget */
   --quote-paper-background-start: #ffffff;
   --quote-paper-background-end: #f8f8fc;

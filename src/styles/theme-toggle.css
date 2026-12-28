@@ -1,4 +1,4 @@
-.theme-toggle {
+.header-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -11,15 +11,22 @@
   color: var(--theme-toggle-icon);
 }
 
-.theme-toggle:focus-visible {
+.header-toggle[hidden] {
+  display: none;
+}
+
+.header-toggle:focus-visible {
   outline: 2px solid var(--theme-toggle-focus-ring);
   outline-offset: 3px;
+}
+
+.header-toggle svg {
+  pointer-events: none;
 }
 
 .theme-toggle svg {
   width: 16px;
   height: 16px;
-  pointer-events: none;
 }
 
 .theme-toggle__sun {

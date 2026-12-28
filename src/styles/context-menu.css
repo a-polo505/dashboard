@@ -1,8 +1,3 @@
-.closing {
-  opacity: 0;
-  transition: opacity 0.1s ease-in-out;
-}
-
 .context-menu-container {
   display: none;
 }
@@ -10,35 +5,37 @@
 .context-menu-container.open {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 94px;
-  color: var(--currency-menu-text);
-  height: 180px;
-  margin-top: 2px;
-  padding: 16px;
-  background-color: var(--currency-menu-background);
+  gap: 6px;
   position: absolute;
-  border-radius: 4px;
+  z-index: 1000;
+  width: min(188px, 100vw - 16px);
+  margin-top: 8px;
+  padding: 7px;
+  background: var(--currency-menu-background);
   border: 1px solid var(--currency-menu-border);
-  box-shadow: 0 0 2px var(--currency-menu-shadow-color);
+  border-radius: 19px;
+  box-shadow:
+    0 12px 30px var(--currency-menu-shadow-color),
+    0 2px 6px var(--currency-menu-shadow-soft);
+}
+
+.context-menu-container.opens-above {
+  transform: translateY(-100%);
+  margin-top: -8px;
 }
 
 .context-menu {
-  max-height: 150px;
+  max-height: 216px;
   overflow-y: auto;
-  padding: 0;
-  margin: 0;
-}
-
-.context-menu li {
-  cursor: pointer;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--currency-menu-scrollbar) transparent;
 }
 
 .context-menu ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  gap: 8px;
 }
 
 .context-menu ul:focus {
@@ -46,50 +43,134 @@
 }
 
 .context-menu button {
+  display: block;
+  position: relative;
   width: 100%;
   text-align: left;
-  padding: 5px;
-  background-color: transparent;
+  min-height: 54px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  background: transparent;
   border: none;
-  font-size: 14px;
+  font:
+    650 14px/1.25 "Inter",
+    sans-serif;
   color: var(--currency-menu-item-text);
-  cursor: pointer;
-  border-radius: 4px;
+  border-radius: 12px;
+}
+
+.context-menu button small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--currency-muted);
 }
 
 .context-menu button:hover {
-  background-color: var(--currency-menu-item-hover-background);
+  background: var(--currency-menu-item-hover-background);
+}
+
+.context-menu button[aria-pressed="true"] {
+  padding-right: 28px;
+  background: var(--currency-menu-selected);
+  color: var(--currency-button-text);
+}
+
+.context-menu button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-65%) rotate(45deg);
+}
+
+.context-menu-empty {
+  padding: 20px 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--currency-muted);
+}
+
+.context-menu-field {
+  display: flex;
+  align-items: center;
+  min-height: 37px;
+  position: relative;
+  border: 1px solid var(--currency-menu-search-border);
+  border-radius: 12px;
+  background: var(--currency-menu-search-background);
+  color: var(--currency-muted);
+}
+
+.context-menu-field::before,
+.context-menu-field::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.context-menu-field::before {
+  left: 10px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.context-menu-field::after {
+  left: 20px;
+  top: calc(50% + 5px);
+  width: 5px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
 }
 
 .context-menu-search {
-  text-transform: uppercase;
-  background-color: var(--currency-menu-search-background);
-  padding: 4px;
-  border: 1px solid var(--currency-menu-search-border);
-  border-radius: 4px;
-  font-size: 14px;
-  color: var(--currency-menu-search-text);
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px 8px 30px;
+  background: transparent;
+  border: none;
+  font:
+    400 13px/1.25 "Inter",
+    sans-serif;
+  color: var(--currency-menu-item-text);
 }
 
 .context-menu-search::placeholder {
-  color: var(--currency-menu-search-placeholder-text);
+  color: var(--currency-muted);
+}
+
+/* Keep the full placeholder width while the search field is empty. */
+.context-menu-search:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
 }
 
 .context-menu-search:focus {
   outline: none;
-  border-color: var(--currency-menu-search-focus-border);
-  box-shadow: 0 0 4px var(--currency-menu-search-focus-shadow-color);
+}
+.context-menu-field:focus-within {
+  border-color: var(--currency-button-text);
 }
 
-@media screen and (max-width: 480px) {
+@media (max-width: 480px), (pointer: coarse) {
   .context-menu-container.open {
-    width: 110px;
+    width: min(220px, 100vw - 16px);
+  }
+  .context-menu-field {
+    min-height: 44px;
+  }
+  .context-menu-search {
+    font-size: 16px;
   }
   .context-menu button {
     font-size: 16px;
   }
-  .context-menu-search {
-    padding: 6px;
-    font-size: 16px;
+  .context-menu button small {
+    font-size: 12px;
   }
 }

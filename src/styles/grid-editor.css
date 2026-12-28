@@ -1,13 +1,9 @@
 .header-actions {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-end;
   gap: 12px;
   margin-left: auto;
-}
-
-.header-actions > .theme-toggle {
-  align-self: flex-start;
 }
 
 .grid-editor {

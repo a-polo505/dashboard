@@ -5,7 +5,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap");
 
 @import url("themes/light.css");
 @import url("themes/dark.css");
@@ -196,21 +195,16 @@ a {
 .project-title {
   margin: 0;
 
-  font-family: "Syne", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  background: var(--project-title-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--project-title-text);
+  font: 500 16px/1.2 "Inter", system-ui, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 header {
   flex-wrap: wrap;
   width: 100%;
   margin-right: auto;
+  margin-bottom: 10px;
 }
 
 .tooltip {
@@ -255,7 +249,7 @@ header {
 
 :root[data-theme="light"] .primary-btn,
 :root[data-theme="dark"] .primary-btn {
-  border: 2px solid var(--cta-button-border);
+  border: var(--cta-button-border-width, 2px) solid var(--cta-button-border);
 }
 
 .primary-btn:hover {
@@ -346,8 +340,7 @@ header {
 
 @media screen and (max-width: 480px) {
   header {
-    margin: 0 !important;
-    gap: 16px !important;
+    margin-bottom: 0;
   }
   .logotype {
     width: 32px;

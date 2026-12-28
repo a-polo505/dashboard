@@ -69,34 +69,32 @@
   --widget-green-border-end: #2d5a53;
 
   /* Currency widget */
-  --currency-background-start: #262626;
-  --currency-background-end: #212121;
-  --currency-button-text: #ffc44c;
-  --currency-button-background: rgba(255, 196, 76, 0.08);
-  --currency-button-border: rgba(255, 196, 76, 0.14);
-  --currency-button-hover-shadow-color: #4a3d23;
-  --currency-button-shine-color: rgba(255, 255, 255, 0.5);
-  --currency-rate-text: #fbc142;
-  --currency-loading-icon: #fbc142;
-  --currency-base-text: #fdfdfd;
-  --currency-change-positive: #61b664;
-  --currency-change-negative: #b66161;
-  --currency-change-neutral: #a1a1a1;
+  --currency-background-start: #302d29;
+  --currency-background-end: #1b1b1d;
+  --currency-button-text: #f4cd86;
+  --currency-button-background: #f4cd8614;
+  --currency-button-border: #f4cd8636;
+  --currency-button-active-background: #f4cd8624;
+  --currency-button-active-border: #f4cd866b;
+  --currency-rate-text: #fff4dd;
+  --currency-loading-icon: var(--currency-button-text);
+  --currency-muted: #beb9b2;
+  --currency-divider: #ffffff17;
+  --currency-change-positive: #83d6a2;
+  --currency-change-negative: #ff928b;
 
   /* Currency selection menu */
-  --currency-menu-background: #1b1b1b;
-  --currency-menu-text: white;
-  --currency-menu-border: #4a3d23;
-  --currency-menu-shadow-color: #4a3d23;
+  --currency-menu-background: #262524;
+  --currency-menu-border: #ffffff21;
+  --currency-menu-shadow-color: #0e0d202e;
+  --currency-menu-shadow-soft: #07071217;
   --currency-menu-animation-circle: rgba(255, 255, 255, 0.1);
-  --currency-menu-item-text: #ffffff;
-  --currency-menu-item-hover-background: rgba(255, 255, 255, 0.05);
-  --currency-menu-search-background: #1b1b1b;
-  --currency-menu-search-text: #ffffff;
-  --currency-menu-search-border: #494949;
-  --currency-menu-search-placeholder-text: #818181;
-  --currency-menu-search-focus-border: #4a3d23;
-  --currency-menu-search-focus-shadow-color: #4a3d23;
+  --currency-menu-item-text: #fafafa;
+  --currency-menu-item-hover-background: #ffffff0b;
+  --currency-menu-selected: #f4cd861f;
+  --currency-menu-scrollbar: #ffffff35;
+  --currency-menu-search-background: #00000022;
+  --currency-menu-search-border: #ffffff22;
 
   /* Clock widget */
   --clock-background-start: #343434;
@@ -135,22 +133,16 @@
   --date-day-shadow-color: #00132e9c;
 
   /* Weeks widget */
-  --weeks-background-start: #503392;
-  --weeks-background-end: #1e075b;
-  --weeks-border-start: #6231df; /* #ae8eff*/
-  --weeks-border-highlight: #be57fa;
-  --weeks-border-accent: #7c3bff;
-  --weeks-border-end: #390fa9;
+  --weeks-background-start: #493475;
+  --weeks-background-end: #26173e;
+  --weeks-border-start: #7359a6;
+  --weeks-border-end: #594184;
   --weeks-cell-hover-border: #ffffff;
-  --weeks-past-background: #a99ce9;
-  --weeks-past-shadow-color: #1b0d62;
-  --weeks-future-background: #5f3da9;
-  --weeks-future-shadow-color: rgba(41, 12, 110, 0.5);
-  --weeks-current-background: #dfdcf8;
-  --weeks-current-shadow-color: #1b0d62;
-  --weeks-summary-text: #c6c0f2;
+  --weeks-past-background: #a693d0;
+  --weeks-future-background: #ffffff25;
+  --weeks-current-background: #faf7ff;
+  --weeks-summary-text: #cdbfe9;
   --weeks-summary-accent-text: #ffffff;
-  --weeks-summary-accent-shadow-color: #e17fff;
 
   /* Calendar widget */
   --calendar-background-start: #1d4b3e;
@@ -161,18 +153,18 @@
   --calendar-weekday-text: #bae0cf;
   --calendar-today-background: #ff463a;
   --calendar-today-text: #ffffff;
-  --calendar-weekend-text: #5cab8e;
+  --calendar-weekend-text: #75bda2;
 
   /* Coffee widget */
-  --coffee-background-start: #54372f;
-  --coffee-background-end: #2e1d17;
-  --coffee-border-start: #54372f;
-  --coffee-border-end: #2e1d17;
-  --coffee-text: #b69b88;
+  --coffee-background-start: #503a32;
+  --coffee-background-end: #30221d;
+  --coffee-border-start: var(--coffee-background-start);
+  --coffee-border-end: var(--coffee-background-end);
+  --coffee-text: #f0d9c8;
   --coffee-max-cups-text: #d9d9d9;
-  --coffee-filled-icon-drink: #ab604b;
-  --coffee-filled-icon-outline: #d9d9d9;
-  --coffee-empty-icon-outline: #614132;
+  --coffee-filled-icon-drink: #bf7958;
+  --coffee-filled-icon-outline: #f5e4d3;
+  --coffee-empty-icon-outline: #a78067;
 
   /* Bookmarks widget */
   --bookmarks-background-start: #d5deff;
@@ -200,25 +192,16 @@
   --bookmarks-mobbin-background: #111111;
   --bookmarks-medium-background: #000000;
 
-  /* Air widget */
-  --air-title: #ffffff;
-  --air-note: #f0f5ff;
-  --air-border: #ffffff24;
-  --air-sky-shade: #051837;
-  --air-ridge-shade: #091627;
-  --air-bottom-shade: #030d21;
-
   /* Day progress widget */
-  --time-background-start: #363a7e;
-  --time-background-end: #000223;
-  --time-border-start: rgba(54, 58, 126, 0.8);
-  --time-border-end: #070a3b;
-  --time-label-text: #d9c4ff;
-  --time-progress-text: #ffffff;
-  --time-progress-track: #201e43;
-  --time-progress-marker: #ffffff;
-  --time-progress-gradient-start: #7afb7a;
-  --time-progress-gradient-end: #a87ff2;
+  --time-background-start: #303650;
+  --time-background-end: #141b2d;
+  --time-border: #505a70;
+  --time-label-text: #b6c0d3;
+  --time-progress-text: #fafbff;
+  --time-progress-track: #333c53;
+  --time-progress-marker: #d5eee2;
+  --time-progress-gradient-start: #8bcbb1;
+  --time-progress-gradient-end: #b3a5d6;
 
   /* Countdown widget */
   --countdown-background-start: #204780;
@@ -234,7 +217,7 @@
   /* Quote widget */
   --quote-paper-background-start: #35252e;
   --quote-paper-background-end: #211820;
-  --quote-text-weight: 400;
+  --quote-text-weight: 420;
   --quote-symbol-text: #b86d83;
   --quote-text: #f6e9ed;
   --quote-accent-text: #ff8faa;
@@ -258,23 +241,20 @@
   --music-bubble-secondary-background: #ea4126;
 
   /* Contact author widget */
-  --contact-background-start: #3a2765;
-  --contact-background-middle: #241476;
-  --contact-background-end: #180578;
-  --contact-twitter-icon: #debeff;
-  --contact-bluesky-icon: #debeff;
-  --contact-twitter-background-start: #391f8c;
-  --contact-twitter-background-end: #4b2587;
-  --contact-bluesky-background-start: #442083;
-  --contact-bluesky-background-end: #42197c;
-  --contact-button-border-start: #ff9aff;
-  --contact-button-border-middle: #a356ff;
-  --contact-button-border-end: #6532b6;
-  --contact-twitter-border-highlight: #ff9dff;
-  --contact-button-hover-background-start: #4d137a;
-  --contact-button-hover-background-end: #42197c;
-  --contact-secondary-text-start: #fcaefc;
-  --contact-secondary-text-end: #d978fc;
+  --contact-background:
+    radial-gradient(ellipse at 93% 0, #4c455f, transparent 70%),
+    linear-gradient(150deg, #373349, #232131);
+  --contact-title: #f6f4ff;
+  --contact-secondary-text: #c8c2dd;
+  --contact-icon: #ddd6ff;
+  --contact-button-background-start: #c7bcff21;
+  --contact-button-background-end: #c7bcff16;
+  --contact-button-border-start: #dcd5ff36;
+  --contact-button-border-middle: #dcd5ff22;
+  --contact-button-border-end: #dcd5ff16;
+  --contact-twitter-border-highlight: var(--contact-button-border-start);
+  --contact-button-hover-background-start: #c7bcff43;
+  --contact-button-hover-background-end: #c7bcff33;
 
   /* Date picker (Flatpickr) */
   --datepicker-background: #102651;

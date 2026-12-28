@@ -1,44 +1,18 @@
 export function createSkyArtwork(id) {
-  return `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky-${id}" x2="0" y2="1">
-        <stop stop-color="var(--air-high)"/>
-        <stop offset=".35" stop-color="var(--air-mid)"/>
-        <stop offset=".6" stop-color="var(--air-low)"/>
-        <stop offset="1" stop-color="var(--air-near)"/>
-      </linearGradient>
-      <radialGradient id="glow-${id}">
-        <stop stop-color="var(--air-sun)" stop-opacity=".75"/>
-        <stop offset="1" stop-color="var(--air-sun)" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="shade-${id}">
-        <stop stop-color="var(--air-sky-shade)" stop-opacity=".65"/>
-        <stop offset=".68" stop-color="var(--air-sky-shade)" stop-opacity=".27"/>
-        <stop offset="1" stop-color="var(--air-sky-shade)" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="ridge-${id}" x2="0" y2="1">
-        <stop stop-color="var(--air-middle)"/>
-        <stop offset=".49" stop-color="var(--air-near)"/>
-        <stop offset="1" stop-color="var(--air-ridge-shade)"/>
-      </linearGradient>
-      <linearGradient id="bottom-${id}" x2="0" y2="1">
-        <stop offset=".56" stop-color="var(--air-bottom-shade)" stop-opacity="0"/>
-        <stop offset=".79" stop-color="var(--air-bottom-shade)" stop-opacity=".5"/>
-        <stop offset="1" stop-color="var(--air-bottom-shade)" stop-opacity=".68"/>
-      </linearGradient>
-      <mask id="moon-${id}">
-        <circle r="14" fill="white"/>
-        <circle cx="6" cy="-6" r="12" fill="black"/>
-      </mask>
-    </defs>
-    <rect width="200" height="200" fill="url(#sky-${id})"/>
-    <g class="air-sky__orb" fill="var(--air-sun)">
-      <circle r="33" opacity=".21" fill="url(#glow-${id})"/>
-      <circle class="air-sky__disc" r="12"/>
-    </g>
-    <path fill="var(--air-middle)" opacity=".64" d="M-4 103C57 89 99 151 204 79V205H-4Z"/>
-    <path fill="url(#ridge-${id})" stroke="var(--air-low)" stroke-opacity=".29" stroke-width=".7" d="M-4 132C59 145 138 96 204 111V205H-4Z"/>
-    <ellipse cx="0" cy="24" rx="164" ry="109" fill="url(#shade-${id})"/>
-    <rect width="200" height="200" fill="url(#bottom-${id})"/>
-  </svg>`;
+  return `
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="${id}-blur" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="1"/>
+        </filter>
+        <filter id="${id}-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".88" numOctaves="3" stitchTiles="stitch"/>
+        </filter>
+      </defs>
+      <g class="air-sky__light" filter="url(#${id}-blur)" fill="var(--air-light)">
+        <path d="M0 14 35 9V58L0 64Z M40 8 92 0V48L40 57Z M0 69 35 63V131H0Z M40 62 92 53V135H40Z"/>
+      </g>
+      <rect width="100" height="100" filter="url(#${id}-grain)" opacity=".095" style="mix-blend-mode:overlay"/>
+    </svg>
+  `;
 }

@@ -1,98 +1,153 @@
+.currency-widget-container {
+  background: linear-gradient(
+    150deg,
+    var(--currency-background-start),
+    var(--currency-background-end) 85%
+  );
+}
+
 .currency-widget-container .loading-spinner {
   color: var(--currency-loading-icon);
 }
 
+.currency--summary {
+  gap: 20px;
+}
+
 .currency--button {
   color: var(--currency-button-text);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25rem;
+  font:
+    600 14px/1.25 "Inter",
+    sans-serif;
   background: var(--currency-button-background);
   border: 1px solid var(--currency-button-border);
-  border-radius: 4px;
-  padding-left: 12px;
-  padding-right: 12px;
-  position: relative;
-  overflow: hidden;
+  border-radius: 10px;
+  padding: 7px 10px;
 }
 
-.currency--button:hover {
-  box-shadow: 0 0 4px var(--currency-button-hover-shadow-color);
+.currency--pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 116px;
+  max-width: 100%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
-.currency--button::before {
+.currency--pair::after {
   content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--currency-button-shine-color) 50%,
-    transparent 100%
-  );
-  transition: left 0.8s ease;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
 }
 
-.currency--button:hover::before {
-  left: 100%;
+.currency--pair[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.currency--button:hover,
+.currency--button[aria-expanded="true"] {
+  background: var(--currency-button-active-background);
+  border-color: var(--currency-button-active-border);
 }
 
 .currency--rate {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
   color: var(--currency-rate-text);
 }
 
-.currency--base {
-  font-size: 16px;
-  font-weight: normal;
-  color: var(--currency-base-text);
+.currency--rate[data-long] {
+  font-size: 22px;
+}
+
+.currency--statistic {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding-top: 10px;
+  letter-spacing: -0.02em;
+}
+
+.currency--label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--currency-muted);
 }
 
 .currency--percentage {
-  font-size: 16px;
-  font-weight: normal;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .currency--percentage.positive {
   color: var(--currency-change-positive);
 }
-
 .currency--percentage.negative {
   color: var(--currency-change-negative);
 }
-
 .currency--percentage.neutral {
-  color: var(--currency-change-neutral);
+  color: var(--currency-muted);
+}
+.currency--percentage.neutral svg {
+  display: none;
 }
 
-.currency-widget-container {
-  background: linear-gradient(
-    to bottom,
-    var(--currency-background-start),
-    var(--currency-background-end)
-  );
+@media (prefers-reduced-motion: reduce) {
+  .currency--pair::after {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .currency--button {
+    min-height: 44px;
+  }
 }
 
 @media screen and (max-width: 480px) {
+  .Container.currency-widget-container {
+    padding: 24px;
+  }
+  .currency--summary {
+    gap: 20px;
+  }
   .currency--rate {
-    padding-top: 12px;
-    font-size: 32px;
+    font-size: 40px;
   }
-  .currency--button {
-    font-size: 18px;
-    line-height: 2rem;
-    padding-left: 20px;
-    padding-right: 20px;
-    border-radius: 8px;
+  .currency--rate[data-long] {
+    font-size: 31px;
   }
-  .currency--base {
-    font-size: 18px;
+  .currency--pair {
+    width: 156px;
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: 19px;
+    border-radius: 12px;
+  }
+  .currency--pair::after {
+    width: 9px;
+    height: 9px;
+  }
+  .currency--label {
+    font-size: 16px;
   }
   .currency--percentage {
     font-size: 18px;
+  }
+  .currency--percentage svg {
+    width: 1em;
+    height: 1em;
   }
 }

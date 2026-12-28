@@ -47,11 +47,11 @@ class ContactAuthorWidgetRenderer {
 
     const buttonTwitter = this.buttonTwitter.render();
     buttonTwitter.classList.add("button", "btn-twitter");
-    buttonTwitter.setAttribute("aria-label", "Twitter Profile");
+    buttonTwitter.setAttribute("aria-label", "X profile");
 
     const buttonBlueSky = this.buttonBlueSky.render();
     buttonBlueSky.classList.add("button", "btn-bluesky");
-    buttonBlueSky.setAttribute("aria-label", "BlueSky Profile");
+    buttonBlueSky.setAttribute("aria-label", "Bluesky profile");
 
     buttonsContainer.appendChild(buttonTwitter);
     buttonsContainer.appendChild(buttonBlueSky);
@@ -90,7 +90,7 @@ class ContactAuthorWidgetRenderer {
     });
 
     const textSecondaryElement = this.createElement("p", ["secondary-text"], {
-      textContent: "X and BlueSky profiles",
+      textContent: "Find me on X and Bluesky.",
     });
 
     textContainer.appendChild(textPrimaryElement);

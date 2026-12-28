@@ -23,10 +23,7 @@ class CoffeeWidgetRenderer {
       "wrapper",
     );
     this.container.innerHTML = `
-      <div class="flex flex-col align-baseline">
-        <p class="month-day-label">${this.getFormattedDate()}</p>
-        <p class="widget-title">Coffee Cups</p>
-      </div>
+      <p class="widget-title">Coffee today</p>
       <div class="coffee-cups-container"></div>
       <div class="flex align-center justify-center max-cups-text-container">
         <p class="max-cups-text" aria-hidden="true">${this.getMaxCupsText()}</p>
@@ -44,15 +41,19 @@ class CoffeeWidgetRenderer {
     const cupsContainer = this.container.querySelector(
       ".coffee-cups-container",
     );
-    cupsContainer.innerHTML = "";
-
     for (let i = 0; i < this.maxCups; i++) {
-      const cupIcon = document.createElement("div");
-      cupIcon.classList.add("coffee-cup", "coffee-cup-shake");
+      let cupIcon = cupsContainer.children[i];
+      if (!cupIcon) {
+        cupIcon = document.createElement("button");
+        cupIcon.type = "button";
+        cupIcon.classList.add("coffee-cup", "coffee-cup-shake");
+        cupIcon.setAttribute("aria-label", `Coffee cup ${i + 1}`);
+        cupIcon.addEventListener("click", () => this.toggleCup(i));
+        cupsContainer.appendChild(cupIcon);
+      }
 
+      cupIcon.setAttribute("aria-pressed", String(this.cups[i]));
       cupIcon.innerHTML = this.cups[i] ? FILLED_COFFEE_ICON : EMPTY_COFFEE_ICON;
-      cupIcon.addEventListener("click", () => this.toggleCup(i));
-      cupsContainer.appendChild(cupIcon);
     }
   }
 
@@ -102,13 +103,6 @@ class CoffeeWidgetRenderer {
 
   getMaxCupsText() {
     return "Take it easy, coffee lover!";
-  }
-
-  getFormattedDate() {
-    const currentDate = new Date();
-    const month = currentDate.toLocaleString("en-US", { month: "short" });
-    const day = currentDate.getDate();
-    return `${month}, ${day}`;
   }
 
   loadProgress() {

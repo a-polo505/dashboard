@@ -68,21 +68,23 @@ class TimeWidgetRenderer {
       height: "100%",
       viewBox: "0 0 100 100",
     });
+    const strokeWidth = 10.8;
     svg.appendChild(this.createGradient());
     const track = SVGElementFactory.createPath({
       class: "time-progress-track",
       fill: "none",
-      "stroke-width": 12,
+      "stroke-width": strokeWidth,
       stroke: "currentColor",
       d: getArcBackground(),
     });
     const progress = SVGElementFactory.createSVGElement("g", {
       fill: "none",
-      "stroke-width": 12,
+      "stroke-width": strokeWidth,
     });
     progress.appendChild(
       SVGElementFactory.createPath({
         stroke: "var(--time-progress-gradient-start)",
+        "stroke-linecap": "round",
         d: getArc(Math.min(elapsedPercentage, 50)),
       }),
     );
@@ -94,26 +96,18 @@ class TimeWidgetRenderer {
         }),
       );
     }
-    const tooltip = `Remaining time until end of day: ${(100 - elapsedPercentage).toFixed(2)}%`;
+    const tooltip = `Remaining time until end of day: ${(100 - elapsedPercentage).toFixed(1)}%`;
     this.tooltipManager.handleInteraction(track, tooltip);
     this.tooltipManager.handleInteraction(progress, tooltip);
     svg.append(track, progress);
-    svg.appendChild(
-      SVGElementFactory.createCircle({
-        class: "time-progress-marker",
-        cx: 50,
-        cy: 10,
-        r: 6,
-        fill: "currentColor",
-      }),
-    );
     const [endX, endY] = getEndCoordinates(elapsedPercentage);
     svg.appendChild(
       SVGElementFactory.createCircle({
         class: "time-progress-marker",
         cx: endX,
         cy: endY,
-        r: 6,
+        r: strokeWidth / 2,
+        "pointer-events": "none",
         fill: "currentColor",
       }),
     );
@@ -125,9 +119,8 @@ class TimeWidgetRenderer {
           "text-anchor": "middle",
           id: "svgText",
           "alignment-baseline": "central",
-          textContent: elapsedPercentage,
         },
-        `${elapsedPercentage}%`,
+        `${Number(elapsedPercentage).toFixed(1)}%`,
       ),
     );
     return svg;
@@ -148,6 +141,18 @@ class TimeWidgetRenderer {
         offset: "0%",
       }),
     );
+    // Project equal angular steps onto the vertical gradient of the left semicircle.
+    if (window.CSS?.supports?.("color", "color-mix(in srgb, red, blue)")) {
+      for (let step = 1; step < 10; step++) {
+        const fraction = step / 10;
+        gradient.appendChild(
+          SVGElementFactory.createSVGElement("stop", {
+            offset: (1 - Math.cos(Math.PI * fraction)) / 2,
+            "stop-color": `color-mix(in srgb, var(--time-progress-gradient-start), var(--time-progress-gradient-end) ${step * 10}%)`,
+          }),
+        );
+      }
+    }
     gradient.appendChild(
       SVGElementFactory.createSVGElement("stop", {
         class: "time-progress-gradient-end",
@@ -158,7 +163,7 @@ class TimeWidgetRenderer {
   }
 
   getHeaderText() {
-    return "Day's progress";
+    return "Day’s progress";
   }
 }
 

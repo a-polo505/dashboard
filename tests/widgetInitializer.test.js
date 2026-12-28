@@ -260,10 +260,10 @@ describe("explicit widget initialization", () => {
       Object.defineProperty(event, "pointerType", { value: "mouse" });
       path.dispatchEvent(event);
     };
-    expect(container.querySelector("#svgText").textContent).toBe("75.00%");
+    expect(container.querySelector("#svgText").textContent).toBe("75.0%");
     hover(firstPath);
     expect(document.querySelector(".tooltip").textContent).toBe(
-      "Remaining time until end of day: 25.00%",
+      "Remaining time until end of day: 25.0%",
     );
 
     jest.advanceTimersByTime(5 * 60 * 1000);
@@ -271,13 +271,13 @@ describe("explicit widget initialization", () => {
     expect(document.querySelector(".time-widget-container")).toBe(container);
     expect(container.children).toHaveLength(1);
     expect(container.firstElementChild).not.toBe(firstContent);
-    expect(container.querySelector("#svgText").textContent).toBe("75.35%");
+    expect(container.querySelector("#svgText").textContent).toBe("75.3%");
     expect(document.querySelector(".tooltip")).toBeNull();
     hover(firstPath);
     expect(document.querySelector(".tooltip")).toBeNull();
     hover(container.querySelector("path"));
     expect(document.querySelector(".tooltip").textContent).toBe(
-      "Remaining time until end of day: 24.65%",
+      "Remaining time until end of day: 24.7%",
     );
     expect(document.querySelector(".widgets").children).toHaveLength(13);
     expect(interval).toHaveBeenCalledTimes(1);

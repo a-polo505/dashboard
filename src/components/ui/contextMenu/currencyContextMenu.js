@@ -1,7 +1,7 @@
 let contextMenuContainer;
 let contextMenuOpen = false;
 let searchInput;
-let currencyCodes;
+let currencies;
 let currencyList;
 let menuTrigger;
 
@@ -15,7 +15,11 @@ const triggerCurrencyChangeEvent = (userCurrency) => {
 };
 
 const handleClickOutside = (e) => {
-  if (contextMenuOpen && !contextMenuContainer.contains(e.target)) {
+  if (
+    contextMenuOpen &&
+    !contextMenuContainer.contains(e.target) &&
+    !menuTrigger.contains(e.target)
+  ) {
     closeContextMenu();
   }
 };
@@ -24,6 +28,8 @@ export const closeContextMenu = ({ animate = true } = {}) => {
   if (contextMenuOpen) {
     contextMenuOpen = false;
     const animationCircle = animate ? createAnimationCircle(menuTrigger) : null;
+    menuTrigger.setAttribute("aria-expanded", "false");
+    window.removeEventListener("resize", positionMenu);
     menuTrigger = undefined;
 
     contextMenuContainer.remove();
@@ -61,39 +67,75 @@ const animateAndRemoveCircle = (animationCircle) => {
   }, 300);
 };
 
-const renderCurrencyList = (currencies) => {
-  currencyList.innerHTML = "";
+function getCurrencies(codes, selected) {
+  const names =
+    typeof Intl.DisplayNames === "function"
+      ? new Intl.DisplayNames("en", { type: "currency", fallback: "none" })
+      : null;
+  const ordered = codes.includes(selected)
+    ? [selected, ...codes.filter((code) => code !== selected)]
+    : codes;
+  return ordered.map((code) => ({
+    code,
+    name: /^[A-Z]{3}$/.test(code) ? names?.of(code) : undefined,
+    selected: code === selected,
+  }));
+}
 
-  currencies.forEach((currencyCode) => {
-    const currencyItem = createCurrencyItem(currencyCode);
-    currencyList.appendChild(currencyItem);
-  });
-};
+function renderCurrencyList() {
+  const query = searchInput.value.trim().toLowerCase();
+  const matches = currencies.filter(
+    ({ code, name }) =>
+      code.toLowerCase().startsWith(query) ||
+      name?.toLowerCase().includes(query),
+  );
+  currencyList.replaceChildren(...matches.map(createCurrencyItem));
+  if (!matches.length) {
+    const empty = document.createElement("li");
+    empty.className = "context-menu-empty";
+    empty.textContent = "No currencies found";
+    currencyList.appendChild(empty);
+  }
+  currencyList.parentElement.scrollTop = 0;
+}
 
-const createCurrencyItem = (currencyCode) => {
-  const currencyItem = document.createElement("li");
-  const currencyButton = document.createElement("button");
-
-  currencyButton.textContent = currencyCode;
-
-  currencyItem.appendChild(currencyButton);
-  currencyItem.addEventListener("click", () => {
-    triggerCurrencyChangeEvent(currencyCode);
+function createCurrencyItem({ code, name, selected }) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.value = code;
+  button.setAttribute("aria-pressed", String(selected));
+  button.textContent = code;
+  if (name && name !== code) {
+    const label = document.createElement("small");
+    label.textContent = name;
+    button.appendChild(label);
+  }
+  button.addEventListener("click", () => {
+    triggerCurrencyChangeEvent(code);
     closeContextMenu();
   });
+  item.appendChild(button);
+  return item;
+}
 
-  return currencyItem;
-};
-
-const handleSearchInput = () => {
-  const searchValue = searchInput.value.trim().toLowerCase();
-
-  const filteredCurrencies = currencyCodes.filter((currencyCode) => {
-    const normalizedCurrencyCode = currencyCode.toLowerCase();
-    return normalizedCurrencyCode.startsWith(searchValue);
-  });
-  renderCurrencyList(filteredCurrencies);
-};
+function positionMenu() {
+  const rect = menuTrigger.getBoundingClientRect();
+  const menu = contextMenuContainer;
+  const margin = 8;
+  const left = Math.max(
+    margin,
+    Math.min(rect.left, window.innerWidth - menu.offsetWidth - margin),
+  );
+  const below = window.innerHeight - rect.bottom;
+  const above = rect.top;
+  const flip = below < 300 && above > below;
+  menu.style.maxHeight =
+    Math.max(110, (flip ? above : below) - margin * 2) + "px";
+  menu.style.left = window.scrollX + left + "px";
+  menu.style.top = window.scrollY + (flip ? above : rect.bottom) + "px";
+  menu.classList.toggle("opens-above", flip);
+}
 
 export const showContextMenu = (codes, trigger) => {
   if (!Array.isArray(codes) || codes.length === 0) return;
@@ -106,33 +148,29 @@ export const showContextMenu = (codes, trigger) => {
       throw new Error("Currency context menu container not found");
     }
   }
+  menuTrigger?.setAttribute("aria-expanded", "false");
   menuTrigger = trigger;
-  currencyCodes = codes;
+  menuTrigger.setAttribute("aria-expanded", "true");
+  currencies = getCurrencies(codes, trigger.dataset.currency);
   contextMenuContainer.innerHTML = "";
   contextMenuContainer.classList.add("context-menu-container");
 
   searchInput = createSearchInput();
-  contextMenuContainer.appendChild(searchInput);
-
-  currencyList = createCurrencyList();
-
-  const contextMenu = createContextMenu(currencyList);
-
-  contextMenuContainer.appendChild(contextMenu);
+  const search = document.createElement("label");
+  search.className = "context-menu-field";
+  search.appendChild(searchInput);
+  currencyList = document.createElement("ul");
+  currencyList.tabIndex = 0;
+  const contextMenu = document.createElement("div");
+  contextMenu.id = "contextMenu";
+  contextMenu.className = "context-menu";
+  contextMenu.appendChild(currencyList);
+  contextMenuContainer.append(search, contextMenu);
   contextMenuContainer.classList.add("open");
-
-  const buttonRect = trigger.getBoundingClientRect();
-
-  const left = buttonRect.left + window.scrollX;
-  const top = buttonRect.bottom + window.scrollY;
-  contextMenuContainer.style.left = `${left}px`;
-  contextMenuContainer.style.top = `${top}px`;
-
-  contextMenu.addEventListener("mousedown", (e) => {
-    e.stopPropagation();
-  });
+  renderCurrencyList();
 
   if (!contextMenuOpen) {
+    window.addEventListener("resize", positionMenu);
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeydown);
   }
@@ -140,64 +178,31 @@ export const showContextMenu = (codes, trigger) => {
   document.body.appendChild(contextMenuContainer);
   contextMenuOpen = true;
 
-  const listRect = currencyList.getBoundingClientRect();
-  const viewportHeight = window.innerHeight;
-  if (listRect.bottom > viewportHeight || listRect.top < 0) {
-    searchInput.focus();
-  } else {
-    currencyList.focus();
-  }
+  positionMenu();
+  currencyList.focus({ preventScroll: true });
 };
 
-const createSearchInput = () => {
+function createSearchInput() {
   const input = document.createElement("input");
-  input.type = "text";
-  input.classList.add("context-menu-search");
-  input.placeholder = "UAH";
-  input.maxLength = 4;
-  input.addEventListener("input", handleSearchInput);
-  input.addEventListener("keydown", restrictInput);
-
+  input.type = "search";
+  input.className = "context-menu-search";
+  input.placeholder = "Search currency";
+  input.setAttribute("aria-label", "Search currencies");
+  input.addEventListener("input", renderCurrencyList);
   return input;
-};
-
-const restrictInput = (event) => {
-  const allowedCharacters = /[A-Za-z]/;
-
-  if (!allowedCharacters.test(event.key)) {
-    event.preventDefault();
-  }
-};
-
-const createCurrencyList = () => {
-  const list = document.createElement("ul");
-  list.classList.add("flex", "flex-col");
-
-  list.setAttribute("tabindex", "0");
-
-  currencyCodes.forEach((currencyCode) => {
-    const currencyItem = createCurrencyItem(currencyCode);
-    list.appendChild(currencyItem);
-  });
-
-  return list;
-};
-
-const createContextMenu = (currencyList) => {
-  const contextMenu = document.createElement("div");
-  contextMenu.id = "contextMenu";
-  contextMenu.classList.add("context-menu");
-  contextMenu.appendChild(currencyList);
-
-  return contextMenu;
-};
+}
 
 const handleKeydown = (event) => {
+  if (event.key === "Enter" && document.activeElement === searchInput) {
+    currencyList.querySelector("button")?.click();
+  }
   if (event.key === "Escape") {
+    event.preventDefault();
     if (document.activeElement === searchInput) {
       searchInput.blur();
       currencyList.focus();
     } else if (contextMenuOpen) {
+      menuTrigger.focus({ preventScroll: true });
       closeContextMenu();
     }
   }

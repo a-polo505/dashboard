@@ -42,6 +42,10 @@ export function mountCurrencyWidget() {
 function currencyButtonEventListeners() {
   const currencyPairButton = currencyContainer.querySelector("#currencyPair");
   currencyPairButton.addEventListener("click", () => {
+    if (currencyPairButton.getAttribute("aria-expanded") === "true") {
+      closeContextMenu();
+      return;
+    }
     if (currentData)
       showContextMenu(
         Object.keys(currentData.currencies[0].data),

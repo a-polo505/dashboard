@@ -31,6 +31,27 @@ describe("coffee widget progress recovery", () => {
     jest.restoreAllMocks();
   });
 
+  test("keeps keyboard focus and updates cup states and the sixth-cup note", () => {
+    mountWidget();
+    const cups = document.querySelectorAll("button.coffee-cup");
+    const note = document.querySelector(".max-cups-text");
+    const last = cups[5];
+    last.focus();
+    last.click();
+
+    expect(document.activeElement).toBe(last);
+    cups.forEach((cup) => {
+      expect(cup.getAttribute("aria-pressed")).toBe("true");
+    });
+    expect(note.textContent).toBe("Take it easy, coffee lover!");
+    expect(note.getAttribute("aria-hidden")).toBe("false");
+
+    last.click();
+    expect(last.getAttribute("aria-pressed")).toBe("false");
+    expect(cups[4].getAttribute("aria-pressed")).toBe("true");
+    expect(note.getAttribute("aria-hidden")).toBe("true");
+  });
+
   test.each([
     ["missing progress", null],
     ["empty string", ""],

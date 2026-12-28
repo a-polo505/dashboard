@@ -1,24 +1,25 @@
 .time-widget-container {
   padding: 12px !important;
-  background: linear-gradient(
+  --time-surface: linear-gradient(
     180deg,
     var(--time-background-start),
     var(--time-background-end)
   );
+  background: var(--time-surface);
   font-family: "Montserrat", sans-serif;
 }
 
-.time-widget-container:after {
-  background: linear-gradient(
-    140deg,
-    var(--time-border-start),
-    var(--time-border-end)
-  );
+.time-widget-container::after {
+  box-sizing: border-box;
+  border: 1px solid var(--time-border);
+  background: var(--time-surface);
 }
 
 .time-widget-container .label {
   color: var(--time-label-text);
   font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .time-widget-container .time-progress-track {
@@ -38,7 +39,8 @@
 }
 
 .time-widget-container #svgText {
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   font-size: 14px;
   fill: var(--time-progress-text);
 }

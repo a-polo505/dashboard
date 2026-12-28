@@ -7,7 +7,10 @@
   --page-background-end: #e4e5fa;
   --text-primary: rgb(156, 163, 175);
   --text-secondary: rgb(107 114 128);
-  --project-title-text: #45059d;
+
+  /* Header */
+  --project-title-text: #323447;
+  --header-button-text: #4b4c66;
 
   /* Logotype */
   --logotype-base-fill: #45059d;
@@ -17,7 +20,7 @@
   --logotype-top-gradient-end: #bc93fc;
 
   /* Theme toggle */
-  --theme-toggle-icon: var(--tooltip-text);
+  --theme-toggle-icon: var(--header-button-text);
   --theme-toggle-focus-ring: var(--project-title-text);
 
   /* Tooltips */
@@ -31,10 +34,10 @@
   --cta-button-border: #ffffff;
 
   /* Grid editor */
-  --grid-editor-button-text: var(--tooltip-text);
+  --grid-editor-button-text: var(--header-button-text);
   --grid-editor-focus-ring: var(--project-title-text);
   --grid-editor-menu-background: #f6f7fb;
-  --grid-editor-menu-text: var(--project-title-text);
+  --grid-editor-menu-text: #45059d;
   --grid-editor-menu-border: var(--cta-button-border);
   --grid-editor-menu-shadow: var(--tooltip-shadow-color);
   --grid-editor-menu-hover-button: rgba(175, 173, 255, 0.37);
@@ -299,4 +302,11 @@
   --datepicker-week-number-text: rgba(57, 57, 57, 0.3);
   --datepicker-time-text: #393939;
   --datepicker-time-interaction-background: #eee;
+}
+
+:root[data-theme="light"] header {
+  --cta-button-background: #ffffffb0;
+  --cta-button-hover-background: #e7e6f6;
+  --cta-button-border: #dadce9;
+  --cta-button-border-width: 1px;
 }

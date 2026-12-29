@@ -169,7 +169,7 @@ describe("grid editing with real widgets and mocked network", () => {
     button("addWidgetButton").click();
     const restore = [
       ...button("addWidgetMenu").querySelectorAll("button"),
-    ].find((node) => node.textContent === "Currency rates");
+    ].find((node) => node.textContent === "Exchange Rates");
     restore.click();
     expect(currency.parentElement.hidden).toBe(false);
     button("currencyPair").click();
@@ -183,17 +183,17 @@ describe("grid editing with real widgets and mocked network", () => {
 
   test("uses current display names to restore stable IDs from an existing saved layout", () => {
     const expected = [
-      ["contact", "Contact Author"],
-      ["coffee", "Coffee Tracker"],
-      ["calendar", "Calendar"],
       ["bookmarks", "Bookmarks"],
-      ["music", "Music"],
-      ["countdown", "Countdown"],
-      ["quote", "Quote"],
-      ["air", "Fresh Air"],
-      ["weeks", "Year Progress"],
+      ["calendar", "Calendar"],
+      ["coffee", "Coffee Tracker"],
+      ["contact", "Connect"],
+      ["date", "Date"],
+      ["countdown", "Date Countdown"],
       ["time", "Day Progress"],
-      ["date", "Current Date"],
+      ["air", "Natural Light"],
+      ["quote", "Quotes"],
+      ["music", "Rock Playlist"],
+      ["weeks", "Year Progress"],
     ];
     const savedIds = [
       "contact",
@@ -242,8 +242,9 @@ describe("grid editing with real widgets and mocked network", () => {
       ),
     ).toEqual(expected.map(([, name]) => name));
 
+    button("addWidgetButton").click();
     for (const [id, name] of expected) {
-      button("addWidgetButton").click();
+      expect(button("addWidgetMenu").hidden).toBe(false);
       const option = [
         ...button("addWidgetMenu").querySelectorAll("button"),
       ].find((node) => node.textContent === name);
@@ -263,13 +264,13 @@ describe("grid editing with real widgets and mocked network", () => {
     button("addWidgetButton").click();
     button("addWidgetMenu").querySelector("button").click();
     button("saveLayoutButton").click();
-    expect(visibleIds()).toEqual(["contact", "currency", "clock", "focus"]);
+    expect(visibleIds()).toEqual(["bookmarks", "currency", "clock", "focus"]);
     expect(JSON.parse(localStorage.getItem("dashboardLayout"))).toEqual({
       version: 1,
       widgets: [
         ...snapshot.widgets.map((entry) => ({
           ...entry,
-          is_remove: entry.id === "contact" ? false : entry.is_remove,
+          is_remove: entry.id === "bookmarks" ? false : entry.is_remove,
         })),
         { id: "clock", is_remove: false },
         { id: "focus", is_remove: false },
@@ -310,7 +311,7 @@ describe("grid editing with real widgets and mocked network", () => {
     expect(clock.closest(".grid-widget").hidden).toBe(true);
     button("addWidgetButton").click();
     [...button("addWidgetMenu").querySelectorAll("button")]
-      .find((node) => node.textContent === "Clock")
+      .find((node) => node.textContent === "Analog Clock")
       .click();
     expect(clock.closest(".grid-widget").hidden).toBe(false);
     expect(clock.querySelector(".clock__face")).toBe(face);
@@ -356,7 +357,7 @@ describe("grid editing with real widgets and mocked network", () => {
     document.querySelector('[data-remove-widget="quote"]').click();
     button("addWidgetButton").click();
     [...button("addWidgetMenu").querySelectorAll("button")]
-      .find((node) => node.textContent === "Quote")
+      .find((node) => node.textContent === "Quotes")
       .click();
     expect(quote.closest(".grid-widget").hidden).toBe(false);
     expect(quote.querySelector('[aria-label="Next quote"]')).toBe(next);

@@ -49,26 +49,32 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 10000;
-  width: 240px;
+  width: 218px;
   max-height: 50vh;
   overflow-y: auto;
+  overflow-anchor: none;
   margin: 0;
   padding: 6px;
   border: 1px solid var(--grid-editor-menu-border);
-  border-radius: 16px;
+  border-radius: 20px;
   background-color: var(--grid-editor-menu-background);
-  box-shadow: 0 4px 16px var(--grid-editor-menu-shadow);
+  box-shadow: 0 8px 28px var(--grid-editor-menu-shadow);
+}
+
+.grid-editor__menu li[inert] {
+  overflow: hidden;
 }
 
 .grid-editor__menu button {
   display: block;
   width: 100%;
-  padding: 10px 12px;
+  min-height: 40px;
+  padding: 0 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: 14px;
   background-color: transparent;
-  color: var(--grid-editor-menu-text);
-  font: inherit;
+  color: var(--grid-editor-button-text);
+  font: 500 14px/1.25 "Inter", system-ui, sans-serif;
   text-align: left;
   cursor: pointer;
 }
@@ -78,10 +84,27 @@
   background-color: var(--grid-editor-menu-hover-button);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .grid-editor__menu:not([hidden]) {
+    animation: grid-menu-open 180ms ease-out;
+  }
+
+  .grid-editor__menu button {
+    transition: background-color 160ms ease-out;
+  }
+}
+
+@keyframes grid-menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
 .grid-editor__error {
   max-width: 520px;
   margin: 0;
-  color: var(--grid-editor-menu-text);
+  color: var(--grid-editor-error-text);
   font-size: 14px;
 }
 

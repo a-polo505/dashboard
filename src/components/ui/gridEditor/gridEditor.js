@@ -43,6 +43,7 @@ export function initializeGridEditor(
   let model = null;
   let desktop;
   let destroyed = false;
+  let lastMenuClick = null;
 
   const gridActions = document.createElement("div");
   gridActions.className = "grid-editor__actions";
@@ -100,6 +101,8 @@ export function initializeGridEditor(
   toolbar.replaceChildren(gridActions, saveLayoutError);
 
   function closeMenu() {
+    lastMenuClick = null;
+    addWidgetMenu.querySelectorAll("[inert]").forEach((item) => item.remove());
     addWidgetMenu.hidden = true;
     addWidgetButton.setAttribute("aria-expanded", "false");
   }
@@ -126,7 +129,7 @@ export function initializeGridEditor(
     }
   }
 
-  function render() {
+  function renderLayout() {
     const editing = desktop && model.isEditing;
     const layout = desktop ? model.layout : defaults;
     applyLayout(layout);
@@ -136,30 +139,87 @@ export function initializeGridEditor(
     resetLayoutButton.hidden = !editing;
     addWidgetGroup.hidden = !editing;
     saveLayoutButton.hidden = !editing;
-    const removed = layout.filter((widget) => widget.is_remove);
+    const removed = layout.filter((entry) => entry.is_remove);
     addWidgetButton.disabled = removed.length === 0;
     const visibleCount = layout.length - removed.length;
     for (const { shell, remove } of shells.values()) {
       remove.hidden = visibleCount === 1;
       shell.classList.toggle("grid-widget--fixed", visibleCount === 1);
     }
+    return removed;
+  }
+
+  function render() {
+    const removed = renderLayout()
+      .map((entry) => byId.get(entry.id))
+      .sort((a, b) => a.name.localeCompare(b.name, "en"));
     addWidgetMenu.replaceChildren();
-    for (const entry of removed) {
+    for (const widget of removed) {
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = byId.get(entry.id).name;
-      button.addEventListener("click", () => {
-        if (!desktop || !model.isEditing) return;
-        drag?.cancel();
-        model.restoreWidget(entry.id);
-        closeMenu();
-        saveLayoutError.hidden = true;
-        render();
-        (addWidgetButton.disabled ? saveLayoutButton : addWidgetButton).focus();
-      });
+      button.textContent = widget.name;
+      button.addEventListener("click", (event) =>
+        restoreFromMenu(widget.id, item, event),
+      );
       item.appendChild(button);
       addWidgetMenu.appendChild(item);
+    }
+  }
+
+  // A row sliding under the pointer can receive a fresh click count.
+  function repeatsMenuClick(event) {
+    return (
+      lastMenuClick &&
+      event.timeStamp - lastMenuClick.time < 350 &&
+      Math.hypot(
+        event.clientX - lastMenuClick.x,
+        event.clientY - lastMenuClick.y,
+      ) < 5
+    );
+  }
+
+  addWidgetMenu.addEventListener("pointerdown", (event) => {
+    if (repeatsMenuClick(event)) event.preventDefault();
+  });
+
+  function restoreFromMenu(id, item, event) {
+    if (!desktop || !model.isEditing || addWidgetMenu.hidden) return;
+    if (event.detail && repeatsMenuClick(event)) return;
+
+    drag?.cancel();
+    if (!model.restoreWidget(id)) return;
+    lastMenuClick = event.detail
+      ? { time: event.timeStamp, x: event.clientX, y: event.clientY }
+      : null;
+    saveLayoutError.hidden = true;
+    renderLayout();
+    if (addWidgetButton.disabled) {
+      closeMenu();
+      item.remove();
+      saveLayoutButton.focus();
+      return;
+    }
+
+    const items = [...addWidgetMenu.querySelectorAll("li:not([inert])")];
+    const index = items.indexOf(item);
+    const next = items[index + 1] ?? items[index - 1];
+    next.querySelector("button").focus({ preventScroll: true });
+    if (
+      item.animate &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      item.setAttribute("inert", "");
+      const animation = item.animate(
+        [
+          { height: item.offsetHeight + "px", opacity: 1 },
+          { height: "0px", opacity: 0 },
+        ],
+        { duration: 160, easing: "ease-out" },
+      );
+      animation.onfinish = () => item.remove();
+    } else {
+      item.remove();
     }
   }
 
@@ -245,10 +305,10 @@ export function initializeGridEditor(
   function toggleAddWidgetMenu() {
     if (!desktop || !model.isEditing || addWidgetButton.disabled) return;
     drag?.cancel();
-    const open = addWidgetMenu.hidden;
-    addWidgetMenu.hidden = !open;
-    addWidgetButton.setAttribute("aria-expanded", String(open));
-    if (open) addWidgetMenu.querySelector("button")?.focus();
+    if (!addWidgetMenu.hidden) return closeMenu();
+    addWidgetMenu.hidden = false;
+    addWidgetButton.setAttribute("aria-expanded", "true");
+    addWidgetMenu.querySelector("button")?.focus();
   }
 
   function saveLayout() {

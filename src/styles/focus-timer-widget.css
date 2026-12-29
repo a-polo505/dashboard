@@ -1,31 +1,28 @@
 .focus-timer-widget-container {
+  --borderWidth: 1px;
   padding: 0;
-  background: var(--focus-timer-background);
+  isolation: isolate;
   color: var(--focus-timer-text);
 }
-.focus-timer-widget-container::before,
+
 .focus-timer-widget-container.gradient-border::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  background: var(--focus-timer-border);
+  border-radius: calc(26px + var(--borderWidth));
   pointer-events: none;
 }
-.focus-timer-widget-container::before {
-  border-top: 1px solid var(--focus-timer-highlight);
+
+@media screen and (max-width: 480px) {
+  .focus-timer-widget-container.gradient-border::after {
+    border-radius: calc(32px + var(--borderWidth));
+  }
 }
-.focus-timer-widget-container.gradient-border::after {
-  width: auto;
-  height: auto;
-  background: none;
-  outline: 1px solid var(--focus-timer-border);
-  z-index: auto;
-}
+
 .focus-timer {
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: inherit;
+  background: var(--focus-timer-background);
   container-type: inline-size;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
     sans-serif;

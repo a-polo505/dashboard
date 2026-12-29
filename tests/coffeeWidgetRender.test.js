@@ -52,6 +52,31 @@ describe("coffee widget progress recovery", () => {
     expect(note.getAttribute("aria-hidden")).toBe("true");
   });
 
+  test("touch skips hover and rapid presses restart feedback only on the tapped cup", () => {
+    mountWidget();
+    const [first, second] = document.querySelectorAll(".coffee-cup");
+    const enter = (pointerType) =>
+      second.dispatchEvent(
+        Object.assign(new Event("pointerenter"), { pointerType }),
+      );
+    enter("touch");
+    expect(second.querySelector(".coffee-icon--hover")).toBeNull();
+    second.click();
+    expect(first.querySelector(".coffee-icon--press")).toBeNull();
+    const pressed = second.querySelector(".coffee-icon--press");
+    expect(pressed).not.toBeNull();
+    second.click();
+    expect(pressed.isConnected).toBe(false);
+    expect(second.querySelector(".coffee-icon--press")).not.toBeNull();
+    expect(second.getAttribute("aria-pressed")).toBe("false");
+    enter("mouse");
+    expect(second.querySelector(".coffee-icon--press")).toBeNull();
+    expect(second.querySelector(".coffee-icon--hover")).not.toBeNull();
+    second.click();
+    expect(second.querySelector(".coffee-icon--hover")).toBeNull();
+    expect(second.querySelector(".coffee-icon--press")).not.toBeNull();
+  });
+
   test.each([
     ["missing progress", null],
     ["empty string", ""],

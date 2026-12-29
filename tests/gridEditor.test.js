@@ -281,13 +281,44 @@ describe("desktop grid editor", () => {
     const menu = button("addWidgetMenu");
     expect(
       [...menu.querySelectorAll("button")].map((node) => node.textContent),
-    ).toEqual(["DATE", "CURRENCY", "COFFEE"]);
+    ).toEqual(["COFFEE", "CURRENCY", "DATE"]);
     menu.querySelectorAll("button")[1].click();
 
     expect(visibleIds()).toEqual(["currency", "countdown"]);
     expect(remove("countdown").hidden).toBe(false);
+    expect(menu.hidden).toBe(false);
+    expect(document.activeElement.textContent).toBe("DATE");
+    document.activeElement.click();
+    expect(document.activeElement.textContent).toBe("COFFEE");
+    document.activeElement.click();
     expect(menu.hidden).toBe(true);
+    expect(button("addWidgetButton").getAttribute("aria-expanded")).toBe(
+      "false",
+    );
+    expect(document.activeElement).toBe(button("saveLayoutButton"));
     expect(button("saveLayoutButton").hidden).toBe(false);
+  });
+
+  test("ignores a rapid second click at the same spot but allows another row", () => {
+    initialize();
+    begin();
+    remove("date").click();
+    remove("coffee").click();
+    remove("currency").click();
+    const add = button("addWidgetButton");
+    add.click();
+    const menu = button("addWidgetMenu");
+    const click = (node, clientY) =>
+      node.dispatchEvent(
+        new window.MouseEvent("click", { detail: 1, clientY }),
+      );
+    click(menu.querySelector("button"), 60);
+    click(menu.querySelector("button"), 60);
+    expect(visibleIds()).toEqual(["coffee", "countdown"]);
+    click(menu.querySelectorAll("button")[1], 100);
+    expect(visibleIds()).toEqual(["date", "coffee", "countdown"]);
+    add.click();
+    expect(menu.hidden).toBe(true);
   });
 
   test("disables Add when the final hidden widget is restored and returns focus to Save", () => {

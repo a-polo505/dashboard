@@ -62,20 +62,18 @@
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .coffee-cup:focus-visible {
   outline: 2px solid var(--coffee-text);
 }
 
-.coffee-cup.bounce {
-  animation: bounce 0.3s ease;
-}
-
 .coffee-icon {
   width: 27px;
   height: 34px;
+  pointer-events: none;
+  transform-origin: center;
 }
 
 .coffe-widget-container .coffee-icon--filled {
@@ -90,38 +88,40 @@
   color: var(--coffee-empty-icon-outline);
 }
 
-@keyframes bounce {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
+@media (prefers-reduced-motion: no-preference) {
+  .coffee-icon--press {
+    animation: coffee-press 260ms ease-in-out;
   }
 }
 
-@keyframes shake {
-  0% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-5deg);
-  }
-  50% {
-    transform: rotate(5deg);
-  }
-  75% {
-    transform: rotate(-5deg);
-  }
-  100% {
-    transform: rotate(0deg);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .coffee-icon--hover {
+    animation: coffee-shake 500ms ease-in-out;
   }
 }
 
-.coffee-cup-shake:hover {
-  animation: shake 0.5s ease-in-out;
+@media (prefers-reduced-motion: reduce) {
+  .max-cups-text {
+    transition: none;
+  }
+}
+
+@keyframes coffee-press {
+  27% {
+    transform: scale(0.9);
+  }
+  65% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes coffee-shake {
+  25%, 75% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
 }
 
 @media screen and (max-width: 480px) {

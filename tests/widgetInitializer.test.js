@@ -111,20 +111,20 @@ describe("explicit widget initialization", () => {
     expect(
       Object.fromEntries(dashboard.widgets.map(({ id, name }) => [id, name])),
     ).toEqual({
-      date: "Current Date",
-      clock: "Clock",
+      date: "Date",
+      clock: "Analog Clock",
       time: "Day Progress",
       weeks: "Year Progress",
-      currency: "Currency rates",
-      air: "Fresh Air",
-      quote: "Quote",
-      countdown: "Countdown",
+      currency: "Exchange Rates",
+      air: "Natural Light",
+      quote: "Quotes",
+      countdown: "Date Countdown",
       focus: "Focus Timer",
-      music: "Music",
+      music: "Rock Playlist",
       bookmarks: "Bookmarks",
       calendar: "Calendar",
       coffee: "Coffee Tracker",
-      contact: "Contact Author",
+      contact: "Connect",
     });
     expect(global.fetch).not.toHaveBeenCalled();
     expect(document.getElementById("loadingSpinner")).not.toBeNull();

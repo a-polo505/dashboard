@@ -36,11 +36,11 @@
   /* Grid editor */
   --grid-editor-button-text: var(--header-button-text);
   --grid-editor-focus-ring: var(--project-title-text);
-  --grid-editor-menu-background: #f6f7fb;
-  --grid-editor-menu-text: #45059d;
-  --grid-editor-menu-border: var(--cta-button-border);
-  --grid-editor-menu-shadow: var(--tooltip-shadow-color);
-  --grid-editor-menu-hover-button: rgba(175, 173, 255, 0.37);
+  --grid-editor-menu-background: #fff;
+  --grid-editor-error-text: #45059d;
+  --grid-editor-menu-border: #dadce9;
+  --grid-editor-menu-shadow: rgba(22, 22, 46, 0.1);
+  --grid-editor-menu-hover-button: #f0f0f6;
   --grid-widget-remove-background: rgba(0, 0, 0, 0.7);
   --grid-widget-remove-icon: var(--tooltip-text);
 
@@ -233,7 +233,6 @@
   --focus-timer-pause: linear-gradient(#484042, #302c30);
   --focus-timer-reset: #c7bdbb;
   --focus-timer-border: #0e0d11;
-  --focus-timer-highlight: #ffffff25;
   --focus-timer-button-shadow: inset 0 1px 1px #ffffff45,
     inset 0 0 0 1px #ffffff12, 0 2px 4px #0b090a70;
 

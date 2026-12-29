@@ -37,7 +37,7 @@ class CoffeeWidgetRenderer {
     return this.container;
   }
 
-  renderCups() {
+  renderCups(pressedIndex) {
     const cupsContainer = this.container.querySelector(
       ".coffee-cups-container",
     );
@@ -46,14 +46,31 @@ class CoffeeWidgetRenderer {
       if (!cupIcon) {
         cupIcon = document.createElement("button");
         cupIcon.type = "button";
-        cupIcon.classList.add("coffee-cup", "coffee-cup-shake");
+        cupIcon.classList.add("coffee-cup");
         cupIcon.setAttribute("aria-label", `Coffee cup ${i + 1}`);
+        cupIcon.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "mouse") return;
+          const icon = cupIcon.firstElementChild;
+          icon.classList.remove("coffee-icon--press");
+          icon.classList.add("coffee-icon--hover");
+        });
+        cupIcon.addEventListener("pointerleave", () => {
+          cupIcon.firstElementChild.classList.remove("coffee-icon--hover");
+        });
         cupIcon.addEventListener("click", () => this.toggleCup(i));
         cupsContainer.appendChild(cupIcon);
       }
 
-      cupIcon.setAttribute("aria-pressed", String(this.cups[i]));
+      const pressed = String(this.cups[i]);
+      if (
+        i !== pressedIndex &&
+        cupIcon.getAttribute("aria-pressed") === pressed
+      )
+        continue;
+      cupIcon.setAttribute("aria-pressed", pressed);
       cupIcon.innerHTML = this.cups[i] ? FILLED_COFFEE_ICON : EMPTY_COFFEE_ICON;
+      if (i === pressedIndex)
+        cupIcon.firstElementChild.classList.add("coffee-icon--press");
     }
   }
 
@@ -73,21 +90,8 @@ class CoffeeWidgetRenderer {
     }
 
     this.saveProgress();
-    this.renderCups();
+    this.renderCups(index);
     this.updateMaxCupsText();
-
-    const cupIcon = this.container.querySelector(
-      `.coffee-cups-container .coffee-cup:nth-child(${index + 1})`,
-    );
-    cupIcon.classList.add("bounce");
-
-    cupIcon.addEventListener(
-      "animationend",
-      () => {
-        cupIcon.classList.remove("bounce");
-      },
-      { once: true },
-    );
   }
 
   updateMaxCupsText() {

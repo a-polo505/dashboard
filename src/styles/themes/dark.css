@@ -32,11 +32,11 @@
   /* Grid editor */
   --grid-editor-button-text: var(--tooltip-text);
   --grid-editor-focus-ring: var(--project-title-text);
-  --grid-editor-menu-background: var(--page-background);
-  --grid-editor-menu-text: var(--project-title-text);
-  --grid-editor-menu-border: var(--cta-button-border);
+  --grid-editor-menu-background: #171719;
+  --grid-editor-error-text: var(--project-title-text);
+  --grid-editor-menu-border: #404043;
   --grid-editor-menu-shadow: var(--tooltip-shadow-color);
-  --grid-editor-menu-hover-button: var(--cta-button-hover-background);
+  --grid-editor-menu-hover-button: #303034;
   --grid-widget-remove-background: rgba(0, 0, 0, 0.7);
   --grid-widget-remove-icon: var(--tooltip-text);
 

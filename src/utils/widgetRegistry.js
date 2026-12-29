@@ -18,12 +18,12 @@ export const widgetDefinitions = Object.freeze(
   [
     {
       id: "date",
-      name: "Current Date",
+      name: "Date",
       mount: () => new DateWidget().dateWidgetContainer.container,
     },
     {
       id: "clock",
-      name: "Clock",
+      name: "Analog Clock",
       mount: () => new ClockWidget().clockWidgetContainer.container,
     },
     {
@@ -36,20 +36,20 @@ export const widgetDefinitions = Object.freeze(
       name: "Year Progress",
       mount: () => new WeeksWidget().weeksWidgetContainer.container,
     },
-    { id: "currency", name: "Currency rates", mount: mountCurrencyWidget },
+    { id: "currency", name: "Exchange Rates", mount: mountCurrencyWidget },
     {
       id: "air",
-      name: "Fresh Air",
+      name: "Natural Light",
       mount: () => new AirWidget().airWidgetContainer.container,
     },
     {
       id: "quote",
-      name: "Quote",
+      name: "Quotes",
       mount: () => new QuoteWidget().quoteWidgetContainer.container,
     },
     {
       id: "countdown",
-      name: "Countdown",
+      name: "Date Countdown",
       mount: () => new DateCountdownWidget().dateCountDownContainer.container,
     },
     {
@@ -59,7 +59,7 @@ export const widgetDefinitions = Object.freeze(
     },
     {
       id: "music",
-      name: "Music",
+      name: "Rock Playlist",
       mount: () => new MusicWidget().musicWidgetContainer.container,
     },
     {
@@ -79,7 +79,7 @@ export const widgetDefinitions = Object.freeze(
     },
     {
       id: "contact",
-      name: "Contact Author",
+      name: "Connect",
       mount: () =>
         new ContactAuthorWidget().contactAuthorWidgetContainer.container,
     },
